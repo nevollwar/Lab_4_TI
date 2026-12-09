@@ -60,7 +60,7 @@ public partial class MainWindow : Window
     private void UpdateStoryProgressBadges()
     {
         var vm = StoryView.ViewModel;
-        SidebarStoryProgressText.Text = $"{vm.CompletedCount}/3";
+        SidebarStoryProgressText.Text = $"{vm.CompletedCount}/4";
 
         bool done = vm.IsAllDone;
         SidebarStoryProgressBadge.Background = new SolidColorBrush(
@@ -71,6 +71,7 @@ public partial class MainWindow : Window
         NavCheckLab1.Visibility = vm.Chapter1Done ? Visibility.Visible : Visibility.Collapsed;
         NavCheckLab2.Visibility = vm.Chapter2Done ? Visibility.Visible : Visibility.Collapsed;
         NavCheckLab3.Visibility = vm.Chapter3Done ? Visibility.Visible : Visibility.Collapsed;
+        NavCheckLab4.Visibility = vm.Chapter4Done ? Visibility.Visible : Visibility.Collapsed;
     }
 
     private void NavigateToSection(int index)

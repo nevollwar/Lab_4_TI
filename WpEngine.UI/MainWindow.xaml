@@ -173,10 +173,17 @@
                                  Style="{StaticResource BankNavItem}"
                                  Checked="LabTab_Checked"
                                  Tag="4">
-                        <StackPanel>
-                            <TextBlock Text="ЛР-4. Правила операций" FontSize="13.5" />
-                            <TextBlock Text="Антифрод и сверка правил" FontSize="11" Foreground="{StaticResource TextMuted}" FontWeight="Normal" />
-                        </StackPanel>
+                        <Grid Width="192">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*" />
+                                <ColumnDefinition Width="Auto" />
+                            </Grid.ColumnDefinitions>
+                            <StackPanel Grid.Column="0">
+                                <TextBlock Text="ЛР-4. Правила операций" FontSize="13.5" />
+                                <TextBlock Text="Антифрод и сверка правил" FontSize="11" Foreground="{StaticResource TextMuted}" FontWeight="Normal" />
+                            </StackPanel>
+                            <TextBlock x:Name="NavCheckLab4" Grid.Column="1" Text="✓" FontWeight="Bold" FontSize="13" Foreground="#188038" VerticalAlignment="Center" Visibility="Collapsed" />
+                        </Grid>
                     </RadioButton>
                 </StackPanel>
 

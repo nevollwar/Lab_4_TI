@@ -72,7 +72,7 @@
                                        Foreground="#FFFFFF"
                                        TextWrapping="Wrap" />
 
-                            <TextBlock Text="За час до закрытия дня нужно отразить овердрафт и провести операции под контролем контрактов, проверить ночной тариф через wp и выполнить пошаговый аудит журнала транзакций. Все 3 этапа работают прямо внутри ЛР-5."
+                            <TextBlock Text="За час до закрытия дня нужно отразить овердрафт и провести операции под контролем контрактов, проверить ночной тариф через wp и выполнить пошаговый аудит журнала транзакций. Все 4 этапа работают прямо внутри ЛР-5."
                                        FontSize="13"
                                        Foreground="#E3EEFF"
                                        TextWrapping="Wrap"
@@ -94,11 +94,11 @@
                                     <TextBlock Text="{Binding ProgressBadgeText}" HorizontalAlignment="Right" FontFamily="{StaticResource CodeFont}" FontSize="11.5" FontWeight="Bold" Foreground="#FFFFFF" />
                                 </Grid>
 
-                                <ProgressBar Minimum="0" Maximum="3" Value="{Binding CompletedCount, Mode=OneWay}"
+                                <ProgressBar Minimum="0" Maximum="4" Value="{Binding CompletedCount, Mode=OneWay}"
                                              Height="8" Background="#33FFFFFF" Foreground="#81C995" BorderThickness="0" Margin="0,0,0,12" />
 
                                 <StackPanel Orientation="Horizontal">
-                                    <Button Content="Автопрогон 3/3"
+                                    <Button Content="Автопрогон 4/4"
                                             Command="{Binding RunAllChaptersCommand}"
                                             Padding="13,7"
                                             FontSize="12"
@@ -146,7 +146,7 @@
                     </Grid>
                 </Border>
 
-                <!-- 2. ЭПИЛОГ (появляется после прохождения 3/3 глав) -->
+                <!-- 2. ЭПИЛОГ (появляется после прохождения 4/4 глав) -->
                 <Border Background="#E6F4EA"
                         BorderBrush="#5BB974"
                         BorderThickness="1.5"
@@ -166,7 +166,7 @@
                                        FontWeight="Bold"
                                        FontSize="16"
                                        Foreground="#137333" />
-                            <TextBlock Text="Подтверждены все 3 контура верификации: контракты в рантайме (ЛР-1), слабейшее предусловие wp и Def (ЛР-2) и тотальная корректность цикла аудита (ЛР-3)."
+                            <TextBlock Text="Подтверждены все 4 контура верификации: контракты в рантайме (ЛР-1), слабейшее предусловие wp и Def (ЛР-2), тотальная корректность цикла аудита (ЛР-3) и проверка правил операций (ЛР-4)."
                                        FontSize="12.5"
                                        Foreground="#1E4620"
                                        TextWrapping="Wrap"
@@ -184,7 +184,7 @@
                 </Border>
 
                 <!-- 3. СТЕППЕР 3 ГЛАВ СЮЖЕТА (ЛР-1, ЛР-2, ЛР-3 внутри ЛР-5) -->
-                <UniformGrid Columns="3" Margin="0,0,0,16">
+                <UniformGrid Columns="4" Margin="0,0,0,16">
 
                     <!-- Глава 1 -->
                     <Button Command="{Binding SelectChapterCommand}" CommandParameter="1" Margin="0,0,12,0" Cursor="Hand" FocusVisualStyle="{x:Null}">
@@ -351,6 +351,63 @@
                                         </Grid>
                                         <TextBlock Text="Сверка журнала" FontFamily="{StaticResource DisplayFont}" FontWeight="SemiBold" FontSize="14.5" Foreground="{StaticResource TextPrimary}" />
                                         <TextBlock Text="Массив a[i], Inv и вариант t" FontSize="11.5" Foreground="{StaticResource TextMuted}" Margin="0,2,0,0" />
+                                    </StackPanel>
+                                </Border>
+                            </ControlTemplate>
+                        </Button.Template>
+                    </Button>
+                    
+                    <!-- Глава 4 -->
+                    <Button Command="{Binding SelectChapterCommand}" CommandParameter="4" Cursor="Hand" FocusVisualStyle="{x:Null}">
+                        <Button.Template>
+                            <ControlTemplate TargetType="Button">
+                                <Border CornerRadius="14" Padding="16,13" Effect="{StaticResource SurfaceShadow}">
+                                    <Border.Style>
+                                        <Style TargetType="Border">
+                                            <Setter Property="Background" Value="{StaticResource BgPanel}" />
+                                            <Setter Property="BorderBrush" Value="{StaticResource BorderBase}" />
+                                            <Setter Property="BorderThickness" Value="1" />
+                                            <Style.Triggers>
+                                                <DataTrigger Binding="{Binding IsChapter4}" Value="True">
+                                                    <Setter Property="Background" Value="#EEF4FF" />
+                                                    <Setter Property="BorderBrush" Value="#0B57D0" />
+                                                    <Setter Property="BorderThickness" Value="2" />
+                                                </DataTrigger>
+                                            </Style.Triggers>
+                                        </Style>
+                                    </Border.Style>
+                                    <StackPanel>
+                                        <Grid Margin="0,0,0,4">
+                                            <TextBlock Text="ЭТАП 4 · 23:55" FontFamily="{StaticResource CodeFont}" FontSize="10.5" FontWeight="SemiBold" Foreground="{StaticResource BrandPrimary}" />
+                                            <Border HorizontalAlignment="Right" CornerRadius="8" Padding="8,1">
+                                                <Border.Style>
+                                                    <Style TargetType="Border">
+                                                        <Setter Property="Background" Value="{StaticResource BgTonal}" />
+                                                        <Style.Triggers>
+                                                            <DataTrigger Binding="{Binding Chapter4Done}" Value="True">
+                                                                <Setter Property="Background" Value="#CEEAD6" />
+                                                            </DataTrigger>
+                                                        </Style.Triggers>
+                                                    </Style>
+                                                </Border.Style>
+                                                <TextBlock FontSize="10.5" FontWeight="SemiBold">
+                                                    <TextBlock.Style>
+                                                        <Style TargetType="TextBlock">
+                                                            <Setter Property="Text" Value="ЛР-4" />
+                                                            <Setter Property="Foreground" Value="{StaticResource TextSecondary}" />
+                                                            <Style.Triggers>
+                                                                <DataTrigger Binding="{Binding Chapter4Done}" Value="True">
+                                                                    <Setter Property="Text" Value="✓ ЛР-4" />
+                                                                    <Setter Property="Foreground" Value="#137333" />
+                                                                </DataTrigger>
+                                                            </Style.Triggers>
+                                                        </Style>
+                                                    </TextBlock.Style>
+                                                </TextBlock>
+                                            </Border>
+                                        </Grid>
+                                        <TextBlock Text="Проверка правил" FontFamily="{StaticResource DisplayFont}" FontWeight="SemiBold" FontSize="14.5" Foreground="{StaticResource TextPrimary}" />
+                                        <TextBlock Text="Журнал, антифрод, сверка" FontSize="11.5" Foreground="{StaticResource TextMuted}" Margin="0,2,0,0" />
                                     </StackPanel>
                                 </Border>
                             </ControlTemplate>
@@ -803,6 +860,118 @@
                             </Border>
                         </StackPanel>
                     </Grid>
+                </Border>
+
+                <!-- ============ ЭТАП 4: проверка правил операций (ЛР-4 внутри ЛР-5) ============ -->
+                <Border Background="{StaticResource BgPanel}"
+                        BorderBrush="{StaticResource BorderBase}"
+                        BorderThickness="1"
+                        CornerRadius="18"
+                        Padding="22,20"
+                        Margin="0,0,0,18"
+                        Effect="{StaticResource SurfaceShadow}"
+                        Visibility="{Binding IsChapter4, Converter={StaticResource BoolToVis}}">
+                    <StackPanel>
+                        <TextBlock Text="ЭТАП 4 · 23:55 · ПРОВЕРКА ПРАВИЛ ОПЕРАЦИЙ (ЛР-4 ВНУТРИ ЛР-5)"
+                                   FontFamily="{StaticResource CodeFont}" FontSize="11" FontWeight="SemiBold" Foreground="{StaticResource BrandPrimary}" />
+                        <TextBlock Text="Правило из журнала, антифрод и сверка банковских правил"
+                                   FontFamily="{StaticResource DisplayFont}" FontWeight="SemiBold" FontSize="18" Foreground="{StaticResource TextPrimary}" Margin="0,3,0,10" />
+
+                        <!-- Пресеты -->
+                        <WrapPanel Margin="0,0,0,10">
+                            <Button Content="Кэшбэк" Style="{StaticResource SecondaryButton}" Padding="12,6" Margin="0,0,8,0"
+                                    Click="PresetCashback_Click" />
+                            <Button Content="Подтверждение клиента" Style="{StaticResource SecondaryButton}" Padding="12,6" Margin="0,0,8,0"
+                                    Click="PresetConfirmation_Click" />
+                            <Button Content="Ошибка в антифроде" Style="{StaticResource SecondaryButton}" Padding="12,6"
+                                    Click="PresetAntifraudError_Click" />
+                        </WrapPanel>
+
+                        <!-- Блок 1: правило из журнала -->
+                        <Border Background="{StaticResource BgRecessed}" BorderBrush="{StaticResource BorderBase}" BorderThickness="1" CornerRadius="12" Padding="14,12" Margin="0,0,0,10">
+                            <StackPanel>
+                                <TextBlock Text="1. Правило из журнала (по номеру)" FontWeight="SemiBold" FontSize="13.5" Foreground="{StaticResource TextPrimary}" Margin="0,0,0,6" />
+                                <WrapPanel>
+                                    <StackPanel Orientation="Horizontal" Margin="0,0,12,4">
+                                        <TextBlock Text="Число признаков:" VerticalAlignment="Center" FontSize="12" Foreground="{StaticResource TextSecondary}" Margin="0,0,5,0" />
+                                        <TextBox Text="{Binding Ch4RuleVarCountText, UpdateSourceTrigger=PropertyChanged}" Width="50" FontFamily="{StaticResource CodeFont}" HorizontalContentAlignment="Center" />
+                                    </StackPanel>
+                                    <StackPanel Orientation="Horizontal" Margin="0,0,12,4">
+                                        <TextBlock Text="Номер правила:" VerticalAlignment="Center" FontSize="12" Foreground="{StaticResource TextSecondary}" Margin="0,0,5,0" />
+                                        <TextBox Text="{Binding Ch4RuleNumText, UpdateSourceTrigger=PropertyChanged}" Width="100" FontFamily="{StaticResource CodeFont}" HorizontalContentAlignment="Center" />
+                                    </StackPanel>
+                                    <Button Content="Восстановить правило" Style="{StaticResource PrimaryButton}" Padding="14,7" Command="{Binding RestoreRuleCommand}" />
+                                </WrapPanel>
+                                <Border Background="#FFFFFF" BorderBrush="{StaticResource BorderBase}" BorderThickness="1" CornerRadius="8" Padding="10,8" Margin="0,8,0,0"
+                                        Visibility="{Binding Ch4RuleResultText, Converter={StaticResource StringToVis}}">
+                                    <TextBlock Text="{Binding Ch4RuleResultText}" FontFamily="{StaticResource CodeFont}" FontSize="12" TextWrapping="Wrap" Foreground="{StaticResource TextPrimary}" />
+                                </Border>
+                            </StackPanel>
+                        </Border>
+
+                        <!-- Блок 2: антифрод -->
+                        <Border Background="{StaticResource BgRecessed}" BorderBrush="{StaticResource BorderBase}" BorderThickness="1" CornerRadius="12" Padding="14,12" Margin="0,0,0,10">
+                            <StackPanel>
+                                <TextBlock Text="2. Антифрод (по формуле)" FontWeight="SemiBold" FontSize="13.5" Foreground="{StaticResource TextPrimary}" Margin="0,0,0,6" />
+                                <TextBox Text="{Binding Ch4AntifraudFormula, UpdateSourceTrigger=PropertyChanged}" FontFamily="{StaticResource CodeFont}" FontSize="13" Margin="0,0,0,6" />
+                                <Button Content="Проверить условие" Style="{StaticResource PrimaryButton}" Padding="14,7" HorizontalAlignment="Left" Command="{Binding CheckAntifraudCommand}" />
+                                <Border Background="#FFFFFF" BorderBrush="{StaticResource BorderBase}" BorderThickness="1" CornerRadius="8" Padding="10,8" Margin="0,8,0,0"
+                                        Visibility="{Binding Ch4AntifraudResultText, Converter={StaticResource StringToVis}}">
+                                    <TextBlock Text="{Binding Ch4AntifraudResultText}" FontFamily="{StaticResource CodeFont}" FontSize="12" TextWrapping="Wrap" Foreground="{StaticResource TextPrimary}" />
+                                </Border>
+                            </StackPanel>
+                        </Border>
+
+                        <!-- Блок 3: сверка правил -->
+                        <Border Background="{StaticResource BgRecessed}" BorderBrush="{StaticResource BorderBase}" BorderThickness="1" CornerRadius="12" Padding="14,12">
+                            <StackPanel>
+                                <TextBlock Text="3. Сверка двух банковских правил" FontWeight="SemiBold" FontSize="13.5" Foreground="{StaticResource TextPrimary}" Margin="0,0,0,6" />
+
+                                <!-- Первое правило -->
+                                <TextBlock Text="Действующее правило:" FontSize="12" FontWeight="SemiBold" Foreground="{StaticResource TextSecondary}" Margin="0,0,0,4" />
+                                <WrapPanel Margin="0,0,0,6">
+                                    <RadioButton Content="Формула" GroupName="Ch4First" IsChecked="{Binding IsCh4FirstFormula, Mode=OneWay}" Command="{Binding SelectCh4FirstModeCommand}" CommandParameter="Formula" Margin="0,0,8,0" />
+                                    <RadioButton Content="Номер" GroupName="Ch4First" IsChecked="{Binding IsCh4FirstNumber, Mode=OneWay}" Command="{Binding SelectCh4FirstModeCommand}" CommandParameter="Number" />
+                                </WrapPanel>
+                                <StackPanel Visibility="{Binding IsCh4FirstFormula, Converter={StaticResource BoolToVis}}" Margin="0,0,0,6">
+                                    <TextBox Text="{Binding Ch4FirstFormula, UpdateSourceTrigger=PropertyChanged}" FontFamily="{StaticResource CodeFont}" FontSize="13" />
+                                </StackPanel>
+                                <WrapPanel Visibility="{Binding IsCh4FirstNumber, Converter={StaticResource BoolToVis}}" Margin="0,0,0,6">
+                                    <TextBlock Text="n:" VerticalAlignment="Center" FontSize="12" Margin="0,0,5,0" />
+                                    <TextBox Text="{Binding Ch4FirstVarCountText, UpdateSourceTrigger=PropertyChanged}" Width="44" FontFamily="{StaticResource CodeFont}" Margin="0,0,10,0" HorizontalContentAlignment="Center" />
+                                    <TextBlock Text="Номер:" VerticalAlignment="Center" FontSize="12" Margin="0,0,5,0" />
+                                    <TextBox Text="{Binding Ch4FirstNumText, UpdateSourceTrigger=PropertyChanged}" Width="100" FontFamily="{StaticResource CodeFont}" HorizontalContentAlignment="Center" />
+                                </WrapPanel>
+
+                                <!-- Второе правило -->
+                                <TextBlock Text="Предлагаемое правило:" FontSize="12" FontWeight="SemiBold" Foreground="{StaticResource TextSecondary}" Margin="0,8,0,4" />
+                                <WrapPanel Margin="0,0,0,6">
+                                    <RadioButton Content="Формула" GroupName="Ch4Second" IsChecked="{Binding IsCh4SecondFormula, Mode=OneWay}" Command="{Binding SelectCh4SecondModeCommand}" CommandParameter="Formula" Margin="0,0,8,0" />
+                                    <RadioButton Content="Номер" GroupName="Ch4Second" IsChecked="{Binding IsCh4SecondNumber, Mode=OneWay}" Command="{Binding SelectCh4SecondModeCommand}" CommandParameter="Number" />
+                                </WrapPanel>
+                                <StackPanel Visibility="{Binding IsCh4SecondFormula, Converter={StaticResource BoolToVis}}" Margin="0,0,0,6">
+                                    <TextBox Text="{Binding Ch4SecondFormula, UpdateSourceTrigger=PropertyChanged}" FontFamily="{StaticResource CodeFont}" FontSize="13" />
+                                </StackPanel>
+                                <WrapPanel Visibility="{Binding IsCh4SecondNumber, Converter={StaticResource BoolToVis}}" Margin="0,0,0,6">
+                                    <TextBlock Text="n:" VerticalAlignment="Center" FontSize="12" Margin="0,0,5,0" />
+                                    <TextBox Text="{Binding Ch4SecondVarCountText, UpdateSourceTrigger=PropertyChanged}" Width="44" FontFamily="{StaticResource CodeFont}" Margin="0,0,10,0" HorizontalContentAlignment="Center" />
+                                    <TextBlock Text="Номер:" VerticalAlignment="Center" FontSize="12" Margin="0,0,5,0" />
+                                    <TextBox Text="{Binding Ch4SecondNumText, UpdateSourceTrigger=PropertyChanged}" Width="100" FontFamily="{StaticResource CodeFont}" HorizontalContentAlignment="Center" />
+                                </WrapPanel>
+
+                                <Button Content="Сверить правила" Style="{StaticResource PrimaryButton}" Padding="16,8" HorizontalAlignment="Left" Margin="0,8,0,0" Command="{Binding CompareRulesCommand}" />
+
+                                <Border Background="#FFFFFF" BorderBrush="{StaticResource BorderBase}" BorderThickness="1" CornerRadius="8" Padding="10,8" Margin="0,8,0,0"
+                                        Visibility="{Binding Ch4ComparisonResultText, Converter={StaticResource StringToVis}}">
+                                    <StackPanel>
+                                        <TextBlock Text="{Binding Ch4ComparisonResultText}" FontSize="12.5" FontWeight="SemiBold" TextWrapping="Wrap" Foreground="{StaticResource TextPrimary}" />
+                                        <TextBlock Text="{Binding Ch4ComparisonCounterwordText}" FontFamily="{StaticResource CodeFont}" FontSize="12" TextWrapping="Wrap" Foreground="{StaticResource BrandPrimary}" Margin="0,4,0,0"
+                                                   Visibility="{Binding Ch4ComparisonCounterwordText, Converter={StaticResource StringToVis}}" />
+                                    </StackPanel>
+                                </Border>
+                            </StackPanel>
+                        </Border>
+                    </StackPanel>
                 </Border>
 
                 <!-- 5. ЖИВЫЕ СЧЕТА ТВЕРЬБАНКА (кнопки переключают операцию прямо внутри главы 1 ЛР-5) -->
