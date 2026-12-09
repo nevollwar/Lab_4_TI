@@ -1,0 +1,318 @@
+﻿<UserControl x:Class="WpEngine.UI.Views.Lab4.Lab4WorkbenchView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:local="clr-namespace:WpEngine.UI.Views.Lab4"
+             Background="{StaticResource BgCanvas}"
+             FontFamily="{StaticResource MainFont}"
+             UseLayoutRounding="True">
+    <UserControl.DataContext>
+        <local:Lab4WorkbenchViewModel />
+    </UserControl.DataContext>
+
+    <UserControl.Resources>
+        <Style x:Key="Lab4Card" TargetType="Border">
+            <Setter Property="Background" Value="{StaticResource BgPanel}" />
+            <Setter Property="BorderBrush" Value="{StaticResource BorderBase}" />
+            <Setter Property="BorderThickness" Value="1" />
+            <Setter Property="CornerRadius" Value="16" />
+            <Setter Property="Padding" Value="20" />
+        </Style>
+
+        <Style x:Key="Lab4Heading" TargetType="TextBlock">
+            <Setter Property="FontFamily" Value="{StaticResource DisplayFont}" />
+            <Setter Property="FontWeight" Value="SemiBold" />
+            <Setter Property="Foreground" Value="{StaticResource TextPrimary}" />
+            <Setter Property="FontSize" Value="17" />
+        </Style>
+
+        <Style x:Key="Lab4Description" TargetType="TextBlock">
+            <Setter Property="Foreground" Value="{StaticResource TextSecondary}" />
+            <Setter Property="FontSize" Value="13" />
+            <Setter Property="TextWrapping" Value="Wrap" />
+        </Style>
+
+        <Style x:Key="Lab4Notice" TargetType="TextBlock" BasedOn="{StaticResource Lab4Description}">
+            <Setter Property="Margin" Value="0,10,0,0" />
+            <Setter Property="Foreground" Value="#8A4B08" />
+            <Style.Triggers>
+                <Trigger Property="Text" Value="">
+                    <Setter Property="Visibility" Value="Collapsed" />
+                </Trigger>
+            </Style.Triggers>
+        </Style>
+
+        <Style x:Key="Lab4Tab" TargetType="TabItem">
+            <Setter Property="Foreground" Value="{StaticResource TextSecondary}" />
+            <Setter Property="FontWeight" Value="SemiBold" />
+            <Setter Property="Padding" Value="18,9" />
+            <Setter Property="Margin" Value="0,0,6,0" />
+            <Setter Property="Background" Value="Transparent" />
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="TabItem">
+                        <Border Background="{TemplateBinding Background}"
+                                Padding="{TemplateBinding Padding}" CornerRadius="16">
+                            <ContentPresenter ContentSource="Header" />
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter Property="Background" Value="{StaticResource BgTonal}" />
+                            </Trigger>
+                            <Trigger Property="IsSelected" Value="True">
+                                <Setter Property="Background" Value="{StaticResource BgPrimaryTonal}" />
+                                <Setter Property="Foreground" Value="{StaticResource BrandPrimary}" />
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+        <Style x:Key="Lab4FormulaResult" TargetType="TextBox" BasedOn="{StaticResource ReadOnlyCodeBox}">
+            <Setter Property="TextWrapping" Value="Wrap" />
+            <Setter Property="MaxHeight" Value="150" />
+            <Setter Property="VerticalScrollBarVisibility" Value="Auto" />
+            <Setter Property="FontSize" Value="13" />
+        </Style>
+
+        <Style x:Key="Lab4CopyStatus" TargetType="TextBlock" BasedOn="{StaticResource Lab4Notice}">
+            <Setter Property="Foreground" Value="{StaticResource TextSecondary}" />
+            <Setter Property="AutomationProperties.LiveSetting" Value="Polite" />
+        </Style>
+
+        <Style x:Key="Lab4StepperButton" TargetType="Button" BasedOn="{StaticResource SmallButton}">
+            <Setter Property="Width" Value="30" />
+            <Setter Property="Padding" Value="0" />
+            <Setter Property="FontSize" Value="16" />
+            <Style.Triggers>
+                <Trigger Property="IsEnabled" Value="False">
+                    <Setter Property="Opacity" Value="0.45" />
+                </Trigger>
+            </Style.Triggers>
+        </Style>
+
+        <DataTemplate DataType="{x:Type local:FunctionResultViewModel}">
+            <Grid Margin="0,16,0,0">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="16" />
+                    <ColumnDefinition Width="1.25*" />
+                </Grid.ColumnDefinitions>
+
+                <Border Style="{StaticResource Lab4Card}" VerticalAlignment="Top">
+                    <StackPanel>
+                        <TextBlock Text="Таблица истинности" Style="{StaticResource Lab4Heading}" />
+                        <TextBlock Text="{Binding Summary}" Style="{StaticResource Lab4Description}"
+                                   Margin="0,6,0,14" />
+                        <Border Background="{StaticResource BgPanel}" BorderBrush="{StaticResource BorderBase}"
+                                BorderThickness="1" CornerRadius="10">
+                            <DataGrid ItemsSource="{Binding Rows}" AutoGenerateColumns="False"
+                                      Loaded="TruthTable_Loaded" DataContextChanged="TruthTable_DataContextChanged"
+                                      IsReadOnly="True" CanUserAddRows="False" CanUserSortColumns="False"
+                                      CanUserReorderColumns="False" CanUserResizeColumns="False"
+                                      SelectionUnit="Cell" SelectionMode="Single"
+                                      HeadersVisibility="Column" GridLinesVisibility="Horizontal"
+                                      HorizontalGridLinesBrush="{StaticResource BorderBase}"
+                                      Background="Transparent" RowBackground="{StaticResource BgPanel}"
+                                      AlternatingRowBackground="{StaticResource BgRecessed}"
+                                      BorderThickness="0" Margin="4"
+                                      RowHeight="34" ColumnHeaderHeight="36" MaxHeight="330"
+                                      FontFamily="{StaticResource CodeFont}" FontSize="13">
+                                <DataGrid.Resources>
+                                    <Style TargetType="DataGridColumnHeader">
+                                        <Setter Property="Background" Value="{StaticResource BgTonal}" />
+                                        <Setter Property="Foreground" Value="{StaticResource TextSecondary}" />
+                                        <Setter Property="FontWeight" Value="SemiBold" />
+                                        <Setter Property="HorizontalContentAlignment" Value="Center" />
+                                        <Setter Property="ToolTip" Value="{Binding Content, RelativeSource={RelativeSource Self}}" />
+                                    </Style>
+                                    <Style x:Key="Lab4TruthResultHeader" TargetType="DataGridColumnHeader"
+                                           BasedOn="{StaticResource {x:Type DataGridColumnHeader}}">
+                                        <Setter Property="Background" Value="{StaticResource BgPrimaryTonal}" />
+                                        <Setter Property="Foreground" Value="{StaticResource BrandPrimary}" />
+                                        <Setter Property="ToolTip" Value="Значение функции на этом наборе." />
+                                    </Style>
+                                    <Style x:Key="Lab4TruthBit" TargetType="TextBlock">
+                                        <Setter Property="TextAlignment" Value="Center" />
+                                        <Setter Property="VerticalAlignment" Value="Center" />
+                                    </Style>
+                                    <Style x:Key="Lab4TruthResult" TargetType="TextBlock"
+                                           BasedOn="{StaticResource Lab4TruthBit}">
+                                        <Setter Property="FontWeight" Value="SemiBold" />
+                                    </Style>
+                                    <Style x:Key="Lab4TruthResultCell" TargetType="DataGridCell">
+                                        <Setter Property="Background" Value="{StaticResource BgPrimaryTonalLight}" />
+                                        <Setter Property="Foreground" Value="{StaticResource TextSecondary}" />
+                                        <Style.Triggers>
+                                            <DataTrigger Binding="{Binding Result}" Value="1">
+                                                <Setter Property="Foreground" Value="{StaticResource BrandPrimary}" />
+                                            </DataTrigger>
+                                            <Trigger Property="IsSelected" Value="True">
+                                                <Setter Property="Background" Value="{StaticResource BgPrimaryTonal}" />
+                                            </Trigger>
+                                        </Style.Triggers>
+                                    </Style>
+                                </DataGrid.Resources>
+                            </DataGrid>
+                        </Border>
+                    </StackPanel>
+                </Border>
+
+                <StackPanel Grid.Column="2">
+                    <Border Style="{StaticResource Lab4Card}" Margin="0,0,0,12">
+                        <StackPanel>
+                            <TextBlock Text="Совершенная ДНФ" Style="{StaticResource Lab4Heading}" />
+                            <Border Background="{StaticResource BgRecessed}" CornerRadius="8"
+                                    Padding="12" Margin="0,10,0,10">
+                                <TextBox Text="{Binding Dnf, Mode=OneWay}" Style="{StaticResource Lab4FormulaResult}"
+                                         AutomationProperties.Name="Совершенная ДНФ" />
+                            </Border>
+                            <TextBlock Text="{Binding DnfCost}" Style="{StaticResource Lab4Description}" />
+                            <Button Content="Скопировать ДНФ" Command="{Binding CopyDnfCommand}"
+                                    Style="{StaticResource TonalButton}" HorizontalAlignment="Left" Margin="0,10,0,0"
+                                    ToolTip="Скопировать всё выражение ДНФ в буфер обмена." />
+                            <TextBlock Text="{Binding CopyDnfStatus}" Style="{StaticResource Lab4CopyStatus}" />
+                        </StackPanel>
+                    </Border>
+                    <Border Style="{StaticResource Lab4Card}">
+                        <StackPanel>
+                            <TextBlock Text="Совершенная КНФ" Style="{StaticResource Lab4Heading}" />
+                            <Border Background="{StaticResource BgRecessed}" CornerRadius="8"
+                                    Padding="12" Margin="0,10,0,10">
+                                <TextBox Text="{Binding Knf, Mode=OneWay}" Style="{StaticResource Lab4FormulaResult}"
+                                         AutomationProperties.Name="Совершенная КНФ" />
+                            </Border>
+                            <TextBlock Text="{Binding KnfCost}" Style="{StaticResource Lab4Description}" />
+                            <Button Content="Скопировать КНФ" Command="{Binding CopyKnfCommand}"
+                                    Style="{StaticResource TonalButton}" HorizontalAlignment="Left" Margin="0,10,0,0"
+                                    ToolTip="Скопировать всё выражение КНФ в буфер обмена." />
+                            <TextBlock Text="{Binding CopyKnfStatus}" Style="{StaticResource Lab4CopyStatus}" />
+                        </StackPanel>
+                    </Border>
+                </StackPanel>
+            </Grid>
+        </DataTemplate>
+    </UserControl.Resources>
+
+    <Grid Margin="24,18,24,0">
+        <Button Content="? Справка"
+                Style="{StaticResource SecondaryButton}"
+                Click="HelpButton_Click"
+                Panel.ZIndex="1"
+                HorizontalAlignment="Right"
+                VerticalAlignment="Top"
+                Padding="12,7"
+                FontSize="13"
+                ToolTip="Открыть справку по ЛР-4 с примерами и пояснениями." />
+        <TabControl SelectedIndex="{Binding SelectedTabIndex}" ItemContainerStyle="{StaticResource Lab4Tab}"
+                    Margin="0" Background="Transparent" BorderThickness="0" Padding="0">
+            <TabItem Header="По номеру">
+                <ScrollViewer VerticalScrollBarVisibility="Auto">
+                    <StackPanel Margin="0,14,8,24">
+                        <Border Style="{StaticResource Lab4Card}">
+                            <StackPanel>
+                                <TextBlock Text="Функция по номеру" Style="{StaticResource Lab4Heading}" FontSize="21" />
+                                <TextBlock Text="Биты номера задают значения функции. Набор 0 соответствует младшему биту номера."
+                                           Style="{StaticResource Lab4Description}" Margin="0,6,0,14" />
+                                <WrapPanel>
+                                    <StackPanel Width="164" Margin="0,0,12,8">
+                                        <Label Content="Число переменных" Target="{Binding ElementName=VariableCountBox}" Padding="0,0,0,5" />
+                                        <DockPanel>
+                                            <Button DockPanel.Dock="Left" Content="−" Style="{StaticResource Lab4StepperButton}"
+                                                    Margin="0,0,4,0" Command="{Binding StepVariablesCommand}" CommandParameter="-"
+                                                    AutomationProperties.Name="Уменьшить число переменных" ToolTip="Уменьшить на 1" />
+                                            <Button DockPanel.Dock="Right" Content="+" Style="{StaticResource Lab4StepperButton}"
+                                                    Margin="4,0,0,0" Command="{Binding StepVariablesCommand}" CommandParameter="+"
+                                                    AutomationProperties.Name="Увеличить число переменных" ToolTip="Увеличить на 1" />
+                                            <TextBox x:Name="VariableCountBox" Text="{Binding VariableCountInput, UpdateSourceTrigger=PropertyChanged}"
+                                                     MaxLength="2" AllowDrop="False" InputMethod.IsInputMethodEnabled="False"
+                                                     PreviewTextInput="Number_PreviewTextInput" DataObject.Pasting="Number_Pasting"
+                                                     ToolTip="Введите цифры или используйте стрелки вверх и вниз.">
+                                                <TextBox.InputBindings>
+                                                    <KeyBinding Key="Up" Command="{Binding StepVariablesCommand}" CommandParameter="+" />
+                                                    <KeyBinding Key="Down" Command="{Binding StepVariablesCommand}" CommandParameter="-" />
+                                                </TextBox.InputBindings>
+                                            </TextBox>
+                                        </DockPanel>
+                                    </StackPanel>
+                                    <StackPanel Width="234" Margin="0,0,12,8">
+                                        <Label Content="Номер функции" Target="{Binding ElementName=FunctionNumberBox}" Padding="0,0,0,5" />
+                                        <DockPanel>
+                                            <Button DockPanel.Dock="Left" Content="−" Style="{StaticResource Lab4StepperButton}"
+                                                    Margin="0,0,4,0" Command="{Binding StepNumberCommand}" CommandParameter="-"
+                                                    AutomationProperties.Name="Уменьшить номер функции" ToolTip="Уменьшить на 1" />
+                                            <Button DockPanel.Dock="Right" Content="+" Style="{StaticResource Lab4StepperButton}"
+                                                    Margin="4,0,0,0" Command="{Binding StepNumberCommand}" CommandParameter="+"
+                                                    AutomationProperties.Name="Увеличить номер функции" ToolTip="Увеличить на 1" />
+                                            <TextBox x:Name="FunctionNumberBox" Text="{Binding FunctionNumberInput, UpdateSourceTrigger=PropertyChanged}"
+                                                     MaxLength="19" AllowDrop="False" InputMethod.IsInputMethodEnabled="False"
+                                                     PreviewTextInput="Number_PreviewTextInput" DataObject.Pasting="Number_Pasting"
+                                                     ToolTip="Введите цифры или используйте стрелки вверх и вниз.">
+                                                <TextBox.InputBindings>
+                                                    <KeyBinding Key="Up" Command="{Binding StepNumberCommand}" CommandParameter="+" />
+                                                    <KeyBinding Key="Down" Command="{Binding StepNumberCommand}" CommandParameter="-" />
+                                                </TextBox.InputBindings>
+                                            </TextBox>
+                                        </DockPanel>
+                                    </StackPanel>
+                                    <WrapPanel VerticalAlignment="Bottom" Margin="0,0,0,8">
+                                        <Button Content="Построить" Command="{Binding ComputeNumberCommand}"
+                                                Style="{StaticResource PrimaryButton}" Margin="0,0,8,0"
+                                                ToolTip="Построить таблицу истинности, СДНФ и СКНФ по введённому номеру." />
+                                        <Button Content="Пример: функция 11" Command="{Binding NumberPresetCommand}"
+                                                Style="{StaticResource SecondaryButton}"
+                                                ToolTip="Показать пример для трёх переменных и номера 11." />
+                                    </WrapPanel>
+                                </WrapPanel>
+                                <TextBlock Text="{Binding DisplayLimitHint}" Style="{StaticResource Lab4Description}" />
+                                <TextBlock Text="{Binding NumberRange}" Style="{StaticResource Lab4Description}" Margin="0,3,0,0" />
+                                <TextBlock Text="{Binding ErrorMessage}" Style="{StaticResource Lab4Notice}" Foreground="#B3261E" />
+                            </StackPanel>
+                        </Border>
+                        <ContentControl Content="{Binding Result}" />
+                    </StackPanel>
+                </ScrollViewer>
+            </TabItem>
+            <TabItem Header="По формуле">
+                <ScrollViewer VerticalScrollBarVisibility="Auto">
+                    <StackPanel Margin="0,14,8,24">
+                        <Border Style="{StaticResource Lab4Card}">
+                            <StackPanel>
+                                <TextBlock Text="Разбор формулы" Style="{StaticResource Lab4Heading}" FontSize="21" />
+                                <TextBox x:Name="FormulaBox" Text="{Binding FormulaInput, UpdateSourceTrigger=PropertyChanged}"
+                                         AutomationProperties.Name="Логическая формула"
+                                         ToolTip="Используйте имена переменных и скобки для группировки. Например, (p | q) -&gt; r."
+                                         FontFamily="{StaticResource CodeFont}" FontSize="15" Margin="0,12,0,10" />
+                                <Border Background="{StaticResource BgTonal}" Padding="12,8" CornerRadius="8">
+                                    <TextBlock Text="НЕ (!, not), И (&amp;, and), ИЛИ (|, or), исключающее ИЛИ (^), импликация (-&gt;), эквивалентность (=)."
+                                               Style="{StaticResource Lab4Description}" />
+                                </Border>
+                                <WrapPanel Margin="0,12,0,0">
+                                    <Button Content="Разобрать и вычислить" Command="{Binding ComputeFormulaCommand}"
+                                            Style="{StaticResource PrimaryButton}" Margin="0,0,8,0"
+                                            ToolTip="Проверить синтаксис и вычислить значение формулы на каждом наборе переменных." />
+                                    <Button Content="Пример с импликацией" Command="{Binding FormulaPresetCommand}"
+                                            Style="{StaticResource SmallButton}"
+                                            ToolTip="Подставить формулу x1 -&gt; x2 и показать результат." />
+                                </WrapPanel>
+                                <TextBlock Text="{Binding ExpandedFormula}" Style="{StaticResource Lab4Notice}"
+                                           FontFamily="{StaticResource CodeFont}" Foreground="{StaticResource TextSecondary}" />
+                                <TextBlock Text="{Binding DisplayLimitHint}" Style="{StaticResource Lab4Description}" Margin="0,8,0,0" />
+                                <TextBlock Text="{Binding ErrorMessage}" Style="{StaticResource Lab4Notice}" Foreground="#B3261E" />
+                            </StackPanel>
+                        </Border>
+                        <ContentControl Content="{Binding Result}" />
+                    </StackPanel>
+                </ScrollViewer>
+            </TabItem>
+            <TabItem Header="Сравнение">
+                <Border Style="{StaticResource Lab4Card}" Margin="0,14,8,24" VerticalAlignment="Top">
+                    <StackPanel>
+                        <TextBlock Text="Сравнение функций" Style="{StaticResource Lab4Heading}" />
+                        <TextBlock Text="Вкладка пока в разработке." Style="{StaticResource Lab4Description}" Margin="0,6,0,0" />
+                    </StackPanel>
+                </Border>
+            </TabItem>
+        </TabControl>
+    </Grid>
+</UserControl>
