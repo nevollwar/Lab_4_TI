@@ -8,8 +8,6 @@ using Microsoft.Win32;
 using PaymentApp.Domain;
 using WpEngine.Core.Loops;
 using WpEngine.UI.Services;
-using WpEngine.UI.ViewModels.StoryLab4;
-using WpEngine.Core.BooleanLogic;
 
 namespace WpEngine.UI.ViewModels;
 
@@ -158,29 +156,27 @@ public sealed class StoryLab5ViewModel : ViewModelBase
         get => _activeChapter;
         set
         {
-            int clamped = Math.Clamp(value, 1, 4);
+            int clamped = Math.Clamp(value, 1, 3);
             if (SetProperty(ref _activeChapter, clamped))
             {
                 OnPropertyChanged(nameof(IsChapter1));
                 OnPropertyChanged(nameof(IsChapter2));
                 OnPropertyChanged(nameof(IsChapter3));
-                OnPropertyChanged(nameof(IsChapter4));
             }
         }
     }
     public bool IsChapter1 => ActiveChapter == 1;
     public bool IsChapter2 => ActiveChapter == 2;
     public bool IsChapter3 => ActiveChapter == 3;
-    public bool IsChapter4 => ActiveChapter == 4;
 
     public bool Chapter1Done { get => _chapter1Done; private set { if (SetProperty(ref _chapter1Done, value)) NotifyProgress(); } }
     public bool Chapter2Done { get => _chapter2Done; private set { if (SetProperty(ref _chapter2Done, value)) NotifyProgress(); } }
     public bool Chapter3Done { get => _chapter3Done; private set { if (SetProperty(ref _chapter3Done, value)) NotifyProgress(); } }
 
     public int CompletedCount =>
-    (Chapter1Done ? 1 : 0) + (Chapter2Done ? 1 : 0) + (Chapter3Done ? 1 : 0) + (Chapter4Done ? 1 : 0);
-    public bool IsAllDone => CompletedCount == 4;
-    public string ProgressBadgeText => IsAllDone ? "4 / 4 · смена закрыта ✓" : $"{CompletedCount} / 4 этапов";
+        (Chapter1Done ? 1 : 0) + (Chapter2Done ? 1 : 0) + (Chapter3Done ? 1 : 0);
+    public bool IsAllDone => CompletedCount == 3;
+    public string ProgressBadgeText => IsAllDone ? "3 / 3 · смена закрыта ✓" : $"{CompletedCount} / 3 этапов";
     public string EpilogueClockText => IsAllDone ? "23:59 · ЗАКРЫТО" : CompletedCount switch
     {
         0 => "22:45 · В РАБОТЕ",
@@ -327,52 +323,6 @@ public sealed class StoryLab5ViewModel : ViewModelBase
     public string Ch3PreservationFormula { get => _ch3PreservationFormula; private set => SetProperty(ref _ch3PreservationFormula, value); }
     public string Ch3ResultUnit => Ch3Mode == LoopMode.CountGreaterThan ? "шт." : "₽";
 
-    // Глава 4 (проверка правил операций)
-    private bool _chapter4Done;
-    private string _ch4RuleNumText = "11";
-    private string _ch4RuleVarCountText = "3";
-    private string _ch4RuleResultText = "";
-    private string _ch4AntifraudFormula = "(p | q) -> r";
-    private string _ch4AntifraudResultText = "";
-    private string _ch4ComparisonResultText = "";
-    private string _ch4ComparisonCounterwordText = "";
-    private string _ch4FirstMode = "Formula";
-    private string _ch4FirstFormula = "(p & q) | (p & !q)";
-    private string _ch4FirstNumText = "11";
-    private string _ch4FirstVarCountText = "3";
-    private string _ch4SecondMode = "Formula";
-    private string _ch4SecondFormula = "p";
-    private string _ch4SecondNumText = "11";
-    private string _ch4SecondVarCountText = "3";
-
-    private readonly RuleComparisonService _ruleComparison = new();
-
-    public bool Chapter4Done { get => _chapter4Done; private set { if (SetProperty(ref _chapter4Done, value)) NotifyProgress(); } }
-
-    public string Ch4RuleNumText { get => _ch4RuleNumText; set => SetProperty(ref _ch4RuleNumText, value); }
-    public string Ch4RuleVarCountText { get => _ch4RuleVarCountText; set => SetProperty(ref _ch4RuleVarCountText, value); }
-    public string Ch4RuleResultText { get => _ch4RuleResultText; private set => SetProperty(ref _ch4RuleResultText, value); }
-
-    public string Ch4AntifraudFormula { get => _ch4AntifraudFormula; set => SetProperty(ref _ch4AntifraudFormula, value); }
-    public string Ch4AntifraudResultText { get => _ch4AntifraudResultText; private set => SetProperty(ref _ch4AntifraudResultText, value); }
-
-    public string Ch4ComparisonResultText { get => _ch4ComparisonResultText; private set => SetProperty(ref _ch4ComparisonResultText, value); }
-    public string Ch4ComparisonCounterwordText { get => _ch4ComparisonCounterwordText; private set => SetProperty(ref _ch4ComparisonCounterwordText, value); }
-
-    public string Ch4FirstMode { get => _ch4FirstMode; set { if (SetProperty(ref _ch4FirstMode, value)) { OnPropertyChanged(nameof(IsCh4FirstFormula)); OnPropertyChanged(nameof(IsCh4FirstNumber)); } } }
-    public bool IsCh4FirstFormula => Ch4FirstMode == "Formula";
-    public bool IsCh4FirstNumber => Ch4FirstMode == "Number";
-    public string Ch4FirstFormula { get => _ch4FirstFormula; set => SetProperty(ref _ch4FirstFormula, value); }
-    public string Ch4FirstNumText { get => _ch4FirstNumText; set => SetProperty(ref _ch4FirstNumText, value); }
-    public string Ch4FirstVarCountText { get => _ch4FirstVarCountText; set => SetProperty(ref _ch4FirstVarCountText, value); }
-
-    public string Ch4SecondMode { get => _ch4SecondMode; set { if (SetProperty(ref _ch4SecondMode, value)) { OnPropertyChanged(nameof(IsCh4SecondFormula)); OnPropertyChanged(nameof(IsCh4SecondNumber)); } } }
-    public bool IsCh4SecondFormula => Ch4SecondMode == "Formula";
-    public bool IsCh4SecondNumber => Ch4SecondMode == "Number";
-    public string Ch4SecondFormula { get => _ch4SecondFormula; set => SetProperty(ref _ch4SecondFormula, value); }
-    public string Ch4SecondNumText { get => _ch4SecondNumText; set => SetProperty(ref _ch4SecondNumText, value); }
-    public string Ch4SecondVarCountText { get => _ch4SecondVarCountText; set => SetProperty(ref _ch4SecondVarCountText, value); }
-
     // --- Команды ---
     public ICommand SelectChapterCommand { get; }
     public ICommand NextChapterCommand { get; }
@@ -398,17 +348,10 @@ public sealed class StoryLab5ViewModel : ViewModelBase
     public ICommand RunLoopAuditCommand { get; }
     public ICommand ResetLoopAuditCommand { get; }
 
-    // Глава 4
-    public ICommand SelectCh4FirstModeCommand { get; }
-    public ICommand SelectCh4SecondModeCommand { get; }
-    public ICommand RestoreRuleCommand { get; }
-    public ICommand CheckAntifraudCommand { get; }
-    public ICommand CompareRulesCommand { get; }
-
     public StoryLab5ViewModel()
     {
         SelectChapterCommand = new RelayCommand(p => { if (p is string s && int.TryParse(s, out int ch)) ActiveChapter = ch; });
-        NextChapterCommand = new RelayCommand(_ => { if (ActiveChapter < 4) ActiveChapter++; });
+        NextChapterCommand = new RelayCommand(_ => { if (ActiveChapter < 3) ActiveChapter++; });
         RunAllChaptersCommand = new RelayCommand(_ => RunFullStoryDemo());
         ResetStoryCommand = new RelayCommand(_ => ResetStory());
         ExportProtocolCommand = new RelayCommand(_ => ExportShiftProtocol());
@@ -442,13 +385,6 @@ public sealed class StoryLab5ViewModel : ViewModelBase
         StepLoopAuditCommand = new RelayCommand(_ => ExecuteLoopStep());
         RunLoopAuditCommand = new RelayCommand(_ => ExecuteLoopFullAudit());
         ResetLoopAuditCommand = new RelayCommand(_ => ResetLoopFromCurrentCells());
-
-        // Глава 4
-        SelectCh4FirstModeCommand = new RelayCommand(p => { if (p is string s) Ch4FirstMode = s; });
-        SelectCh4SecondModeCommand = new RelayCommand(p => { if (p is string s) Ch4SecondMode = s; });
-        RestoreRuleCommand = new RelayCommand(_ => ExecuteRestoreRule());
-        CheckAntifraudCommand = new RelayCommand(_ => ExecuteCheckAntifraud());
-        CompareRulesCommand = new RelayCommand(_ => ExecuteCompareRules());
 
         LoadSelectedTariffPreview();
         LoadChapter3FromBank();
@@ -951,13 +887,8 @@ public sealed class StoryLab5ViewModel : ViewModelBase
         Ch3Mode = LoopMode.CountGreaterThan;
         ExecuteLoopFullAudit();
 
-        // Глава 4: проверка правил
-        ExecuteRestoreRule();
-        ExecuteCheckAntifraud();
-        ExecuteCompareRules();
-
-        ActiveChapter = 4;
-        StatusMessage = "23:59 · все 4 этапа операции «Ночная смена» успешно пройдены прямо внутри ЛР-5 ✓";
+        ActiveChapter = 3;
+        StatusMessage = "23:59 · все 3 этапа операции «Ночная смена» успешно пройдены прямо внутри ЛР-5 ✓";
     }
 
     private void ResetStory()
@@ -965,11 +896,6 @@ public sealed class StoryLab5ViewModel : ViewModelBase
         Chapter1Done = false;
         Chapter2Done = false;
         Chapter3Done = false;
-        Chapter4Done = false;
-        Ch4RuleResultText = "";
-        Ch4AntifraudResultText = "";
-        Ch4ComparisonResultText = "";
-        Ch4ComparisonCounterwordText = "";
 
         Ch1AttackMessage = "Нажмите «Отразить 99 999 ₽», чтобы проверить перехват овердрафта через Guard.Requires.";
         Ch1TransferSummary = "Выполните любую операцию (перевод, пополнение или оплату услуги) прямо здесь.";
@@ -1052,127 +978,5 @@ public sealed class StoryLab5ViewModel : ViewModelBase
         OnPropertyChanged(nameof(ProgressBadgeText));
         OnPropertyChanged(nameof(EpilogueClockText));
         ProgressChanged?.Invoke();
-    }
-    // Глава 4: проверка правил операций 
-
-    private void ExecuteRestoreRule()
-    {
-        try
-        {
-            if (!int.TryParse(Ch4RuleVarCountText, out int n) || n < 1 || n > 8)
-            {
-                Ch4RuleResultText = "Ошибка: число признаков должно быть от 1 до 8.";
-                return;
-            }
-            if (!long.TryParse(Ch4RuleNumText, out long num) || num < 0)
-            {
-                Ch4RuleResultText = "Ошибка: номер правила должен быть неотрицательным целым.";
-                return;
-            }
-
-            var (table, dnfKnf) = new BooleanFunctionService().ComputeFromNumber(n, num);
-            Ch4RuleResultText =
-                $"Правило №{num} (n={n}): наборов {table.RowCount}, единиц {table.GetFunctionColumn().Count(x => x)}.\n" +
-                $"ДНФ: {dnfKnf.Dnf}\n" +
-                $"КНФ: {dnfKnf.Knf}";
-            Chapter4Done = true;
-            StatusMessage = "Этап 4: правило из журнала восстановлено";
-        }
-        catch (Exception ex)
-        {
-            Ch4RuleResultText = $"Ошибка: {ex.Message}";
-        }
-    }
-
-    private void ExecuteCheckAntifraud()
-    {
-        try
-        {
-            if (string.IsNullOrWhiteSpace(Ch4AntifraudFormula))
-            {
-                Ch4AntifraudResultText = "Ошибка: введите формулу антифрода.";
-                return;
-            }
-
-            var computed = new BooleanFunctionService().ComputeFromFormula(Ch4AntifraudFormula);
-            Ch4AntifraudResultText =
-                $"Формула: {Ch4AntifraudFormula}\n" +
-                $"Наборов: {computed.Table.RowCount}, единиц: {computed.Table.GetFunctionColumn().Count(x => x)}\n" +
-                $"ДНФ: {computed.DnfKnf.Dnf}\n" +
-                $"КНФ: {computed.DnfKnf.Knf}";
-            Chapter4Done = true;
-            StatusMessage = "Этап 4: условие антифрода проверено";
-        }
-        catch (Exception ex)
-        {
-            Ch4AntifraudResultText = $"Ошибка: {ex.Message}";
-        }
-    }
-
-    private void ExecuteCompareRules()
-    {
-        try
-        {
-            var first = BuildRuleInput(Ch4FirstMode, Ch4FirstFormula, Ch4FirstNumText, Ch4FirstVarCountText);
-            var second = BuildRuleInput(Ch4SecondMode, Ch4SecondFormula, Ch4SecondNumText, Ch4SecondVarCountText);
-
-            if (first is null || second is null)
-            {
-                Ch4ComparisonResultText = "Ошибка: проверьте ввод правил (число признаков и номер).";
-                Ch4ComparisonCounterwordText = "";
-                return;
-            }
-
-            var result = _ruleComparison.Compare(first, second);
-            if (result.ErrorMessage is not null)
-            {
-                Ch4ComparisonResultText = $"Ошибка: {result.ErrorMessage}";
-                Ch4ComparisonCounterwordText = "";
-                return;
-            }
-
-            Ch4ComparisonResultText = result.Message;
-            Ch4ComparisonCounterwordText = result.CounterwordText ?? "";
-            Chapter4Done = true;
-            StatusMessage = "Этап 4: правила сверены";
-        }
-        catch (Exception ex)
-        {
-            Ch4ComparisonResultText = $"Ошибка: {ex.Message}";
-            Ch4ComparisonCounterwordText = "";
-        }
-    }
-
-    private static RuleInput? BuildRuleInput(string mode, string formula, string numText, string varCountText)
-    {
-        if (mode == "Number")
-        {
-            if (!int.TryParse(varCountText, out int n) || n < 1 || n > 8) return null;
-            if (!long.TryParse(numText, out long num) || num < 0) return null;
-            return new RuleInput(RuleInputMode.Number, VariableCount: n, FunctionNumber: num);
-        }
-        if (string.IsNullOrWhiteSpace(formula)) return null;
-        return new RuleInput(RuleInputMode.Formula, Formula: formula);
-    }
-
-    public void ApplyCh4PresetCashback()
-    {
-        Ch4FirstMode = "Formula"; Ch4FirstFormula = "(p & q) | (p & !q)";
-        Ch4SecondMode = "Formula"; Ch4SecondFormula = "p";
-        StatusMessage = "Этап 4: пресет «Кэшбэк» загружен";
-    }
-
-    public void ApplyCh4PresetConfirmation()
-    {
-        Ch4FirstMode = "Formula"; Ch4FirstFormula = "x1 -> x2";
-        Ch4SecondMode = "Formula"; Ch4SecondFormula = "!x1 | x2";
-        StatusMessage = "Этап 4: пресет «Подтверждение клиента» загружен";
-    }
-
-    public void ApplyCh4PresetAntifraudError()
-    {
-        Ch4FirstMode = "Formula"; Ch4FirstFormula = "p | q";
-        Ch4SecondMode = "Formula"; Ch4SecondFormula = "p & q";
-        StatusMessage = "Этап 4: пресет «Ошибка в антифроде» загружен";
     }
 }
