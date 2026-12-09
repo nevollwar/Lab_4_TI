@@ -685,6 +685,9 @@
 
                             <TextBlock Text="{Binding Ch3DataSourceNote}" FontSize="11.5" Foreground="{StaticResource TextMuted}" TextWrapping="Wrap" Margin="0,0,0,8" />
 
+                            <Button Content="Проверить правило антифрода" Style="{StaticResource SecondaryButton}"
+                                    HorizontalAlignment="Left" Margin="0,0,0,10" Click="OpenAntifraud_Click" />
+
                             <ItemsControl ItemsSource="{Binding LoopCells}" Margin="0,0,0,10">
                                 <ItemsControl.ItemsPanel>
                                     <ItemsPanelTemplate>

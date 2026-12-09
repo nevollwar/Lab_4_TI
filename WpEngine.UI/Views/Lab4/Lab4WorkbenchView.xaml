@@ -211,20 +211,20 @@
                 VerticalAlignment="Top"
                 Padding="12,7"
                 FontSize="13"
-                ToolTip="Открыть справку по ЛР-4 с примерами и пояснениями." />
+                ToolTip="Открыть инструкцию аудитора ночной смены." />
         <TabControl SelectedIndex="{Binding SelectedTabIndex}" ItemContainerStyle="{StaticResource Lab4Tab}"
                     Margin="0" Background="Transparent" BorderThickness="0" Padding="0">
-            <TabItem Header="По номеру">
+            <TabItem Header="Правило из журнала">
                 <ScrollViewer VerticalScrollBarVisibility="Auto">
                     <StackPanel Margin="0,14,8,24">
                         <Border Style="{StaticResource Lab4Card}">
                             <StackPanel>
-                                <TextBlock Text="Функция по номеру" Style="{StaticResource Lab4Heading}" FontSize="21" />
-                                <TextBlock Text="Биты номера задают значения функции. Набор 0 соответствует младшему биту номера."
+                                <TextBlock Text="Восстановление правила допуска" Style="{StaticResource Lab4Heading}" FontSize="21" />
+                                <TextBlock Text="Возьмите номер учебного правила из журнала ночной смены и восстановите, при каких условиях оно разрешало продолжить операцию."
                                            Style="{StaticResource Lab4Description}" Margin="0,6,0,14" />
                                 <WrapPanel>
                                     <StackPanel Width="164" Margin="0,0,12,8">
-                                        <Label Content="Число переменных" Target="{Binding ElementName=VariableCountBox}" Padding="0,0,0,5" />
+                                        <Label Content="Число признаков" Target="{Binding ElementName=VariableCountBox}" Padding="0,0,0,5" />
                                         <DockPanel>
                                             <Button DockPanel.Dock="Left" Content="−" Style="{StaticResource Lab4StepperButton}"
                                                     Margin="0,0,4,0" Command="{Binding StepVariablesCommand}" CommandParameter="-"
@@ -244,7 +244,7 @@
                                         </DockPanel>
                                     </StackPanel>
                                     <StackPanel Width="234" Margin="0,0,12,8">
-                                        <Label Content="Номер функции" Target="{Binding ElementName=FunctionNumberBox}" Padding="0,0,0,5" />
+                                        <Label Content="Номер правила" Target="{Binding ElementName=FunctionNumberBox}" Padding="0,0,0,5" />
                                         <DockPanel>
                                             <Button DockPanel.Dock="Left" Content="−" Style="{StaticResource Lab4StepperButton}"
                                                     Margin="0,0,4,0" Command="{Binding StepNumberCommand}" CommandParameter="-"
@@ -264,62 +264,97 @@
                                         </DockPanel>
                                     </StackPanel>
                                     <WrapPanel VerticalAlignment="Bottom" Margin="0,0,0,8">
-                                        <Button Content="Построить" Command="{Binding ComputeNumberCommand}"
+                                        <Button Content="Восстановить правило" Command="{Binding ComputeNumberCommand}"
                                                 Style="{StaticResource PrimaryButton}" Margin="0,0,8,0"
-                                                ToolTip="Построить таблицу истинности, СДНФ и СКНФ по введённому номеру." />
-                                        <Button Content="Пример: функция 11" Command="{Binding NumberPresetCommand}"
+                                                ToolTip="Показать решения правила для каждого сочетания признаков." />
+                                        <Button Content="Правило 11 из журнала" Command="{Binding NumberPresetCommand}"
                                                 Style="{StaticResource SecondaryButton}"
-                                                ToolTip="Показать пример для трёх переменных и номера 11." />
+                                                ToolTip="Восстановить решение по блокировке и подтверждению клиента." />
                                     </WrapPanel>
                                 </WrapPanel>
                                 <TextBlock Text="{Binding DisplayLimitHint}" Style="{StaticResource Lab4Description}" />
                                 <TextBlock Text="{Binding NumberRange}" Style="{StaticResource Lab4Description}" Margin="0,3,0,0" />
-                                <TextBlock Text="{Binding ErrorMessage}" Style="{StaticResource Lab4Notice}" Foreground="#B3261E" />
+                                <Border Background="{StaticResource BgTonal}" Padding="12,8" CornerRadius="8" Margin="0,10,0,0">
+                                    <TextBlock Text="{Binding NumberContext}" Style="{StaticResource Lab4Description}" />
+                                </Border>
+                                <TextBlock Text="{Binding NumberError}" Style="{StaticResource Lab4Notice}" Foreground="#B3261E" />
                             </StackPanel>
                         </Border>
-                        <ContentControl Content="{Binding Result}" />
+                        <ContentControl Content="{Binding NumberResult}" />
                     </StackPanel>
                 </ScrollViewer>
             </TabItem>
-            <TabItem Header="По формуле">
+            <TabItem Header="Антифрод">
                 <ScrollViewer VerticalScrollBarVisibility="Auto">
                     <StackPanel Margin="0,14,8,24">
                         <Border Style="{StaticResource Lab4Card}">
                             <StackPanel>
-                                <TextBlock Text="Разбор формулы" Style="{StaticResource Lab4Heading}" FontSize="21" />
+                                <TextBlock Text="Проверка условий проведения операции" Style="{StaticResource Lab4Heading}" FontSize="21" />
+                                <TextBlock Text="Проверьте, когда антифрод пропустит операцию и когда потребуется подтверждение. В таблице f = 1 означает, что правило выполнено."
+                                           Style="{StaticResource Lab4Description}" Margin="0,6,0,0" />
                                 <TextBox x:Name="FormulaBox" Text="{Binding FormulaInput, UpdateSourceTrigger=PropertyChanged}"
-                                         AutomationProperties.Name="Логическая формула"
+                                         AutomationProperties.Name="Формула банковского правила"
                                          ToolTip="Используйте имена переменных и скобки для группировки. Например, (p | q) -&gt; r."
                                          FontFamily="{StaticResource CodeFont}" FontSize="15" Margin="0,12,0,10" />
                                 <Border Background="{StaticResource BgTonal}" Padding="12,8" CornerRadius="8">
-                                    <TextBlock Text="НЕ (!, not), И (&amp;, and), ИЛИ (|, or), исключающее ИЛИ (^), импликация (-&gt;), эквивалентность (=)."
-                                               Style="{StaticResource Lab4Description}" />
+                                    <StackPanel>
+                                        <TextBlock Text="{Binding FormulaContext}" Style="{StaticResource Lab4Description}" />
+                                        <TextBlock Text="НЕ (!, not), И (&amp;, and), ИЛИ (|, or), исключающее ИЛИ (^), импликация (-&gt;), эквивалентность (=)."
+                                                   Style="{StaticResource Lab4Description}" Margin="0,5,0,0" />
+                                    </StackPanel>
                                 </Border>
                                 <WrapPanel Margin="0,12,0,0">
-                                    <Button Content="Разобрать и вычислить" Command="{Binding ComputeFormulaCommand}"
+                                    <Button Content="Проверить условие" Command="{Binding ComputeFormulaCommand}"
                                             Style="{StaticResource PrimaryButton}" Margin="0,0,8,0"
                                             ToolTip="Проверить синтаксис и вычислить значение формулы на каждом наборе переменных." />
-                                    <Button Content="Пример с импликацией" Command="{Binding FormulaPresetCommand}"
-                                            Style="{StaticResource SmallButton}"
-                                            ToolTip="Подставить формулу x1 -&gt; x2 и показать результат." />
+                                    <Button Content="Крупные и лимитные операции" Command="{Binding AntifraudPresetCommand}"
+                                            Style="{StaticResource SecondaryButton}" Margin="0,0,8,0"
+                                            ToolTip="Проверить правило антифрода, связанное со сверкой смены." />
+                                    <Button Content="Подтверждение клиента" Command="{Binding FormulaPresetCommand}"
+                                            Style="{StaticResource SecondaryButton}"
+                                            ToolTip="Проверить базовое правило подтверждения клиента." />
                                 </WrapPanel>
                                 <TextBlock Text="{Binding ExpandedFormula}" Style="{StaticResource Lab4Notice}"
                                            FontFamily="{StaticResource CodeFont}" Foreground="{StaticResource TextSecondary}" />
                                 <TextBlock Text="{Binding DisplayLimitHint}" Style="{StaticResource Lab4Description}" Margin="0,8,0,0" />
-                                <TextBlock Text="{Binding ErrorMessage}" Style="{StaticResource Lab4Notice}" Foreground="#B3261E" />
+                                <TextBlock Text="{Binding FormulaError}" Style="{StaticResource Lab4Notice}" Foreground="#B3261E" />
                             </StackPanel>
                         </Border>
-                        <ContentControl Content="{Binding Result}" />
+                        <ContentControl Content="{Binding FormulaResult}" />
                     </StackPanel>
                 </ScrollViewer>
             </TabItem>
-            <TabItem Header="Сравнение">
-                <Border Style="{StaticResource Lab4Card}" Margin="0,14,8,24" VerticalAlignment="Top">
-                    <StackPanel>
-                        <TextBlock Text="Сравнение функций" Style="{StaticResource Lab4Heading}" />
-                        <TextBlock Text="Вкладка пока в разработке." Style="{StaticResource Lab4Description}" Margin="0,6,0,0" />
-                    </StackPanel>
-                </Border>
+            <TabItem Header="Сверка правил">
+                <ScrollViewer VerticalScrollBarVisibility="Auto">
+                    <Border Style="{StaticResource Lab4Card}" Margin="0,14,8,24" VerticalAlignment="Top">
+                        <StackPanel>
+                            <TextBlock Text="Сверка действующего и нового правила" Style="{StaticResource Lab4Heading}" FontSize="21" />
+                            <TextBlock Text="Перед закрытием смены проверьте, изменит ли новая версия правила решение хотя бы по одной операции."
+                                       Style="{StaticResource Lab4Description}" Margin="0,6,0,12" />
+                            <WrapPanel Margin="0,0,0,12">
+                                <Button Content="Оплата с кэшбэком" Style="{StaticResource SecondaryButton}" Margin="0,0,8,6"
+                                        Command="{Binding ComparisonPresetCommand}" CommandParameter="tariff_equivalence" />
+                                <Button Content="Подтверждение клиента" Style="{StaticResource SecondaryButton}" Margin="0,0,8,6"
+                                        Command="{Binding ComparisonPresetCommand}" CommandParameter="confirmation" />
+                                <Button Content="Ошибка в антифроде" Style="{StaticResource SecondaryButton}" Margin="0,0,0,6"
+                                        Command="{Binding ComparisonPresetCommand}" CommandParameter="counterexample" />
+                            </WrapPanel>
+                            <Border Background="{StaticResource BgTonal}" Padding="12,8" CornerRadius="8">
+                                <TextBlock Text="{Binding ComparisonContext}" Style="{StaticResource Lab4Description}" />
+                            </Border>
+                            <Label Content="Действующее правило" Target="{Binding ElementName=CurrentRuleBox}" Margin="0,10,0,0" />
+                            <TextBox x:Name="CurrentRuleBox" Text="{Binding CurrentRule, UpdateSourceTrigger=PropertyChanged}"
+                                     FontFamily="{StaticResource CodeFont}" />
+                            <Label Content="Предлагаемое правило" Target="{Binding ElementName=ProposedRuleBox}" Margin="0,4,0,0" />
+                            <TextBox x:Name="ProposedRuleBox" Text="{Binding ProposedRule, UpdateSourceTrigger=PropertyChanged}"
+                                     FontFamily="{StaticResource CodeFont}" />
+                            <Button Content="Сверить решения" Style="{StaticResource PrimaryButton}" HorizontalAlignment="Left"
+                                    Command="{Binding CompareRulesCommand}" Margin="0,12,0,0" />
+                            <TextBlock Text="{Binding ComparisonResult}" Style="{StaticResource Lab4Notice}"
+                                       Foreground="{StaticResource TextPrimary}" />
+                        </StackPanel>
+                    </Border>
+                </ScrollViewer>
             </TabItem>
         </TabControl>
     </Grid>

@@ -78,14 +78,23 @@ public sealed class FunctionResultViewModel : ViewModelBase
 public sealed class Lab4WorkbenchViewModel : ViewModelBase
 {
     private const int DisplayVariableLimit = 8;
+    private const string AntifraudRule = "(p | q) -> r";
+    private const string TariffRule = "(p & q) | (p & !q)";
+    private const string ConfirmationRule = "x1 -> x2";
 
     private readonly BooleanFunctionService _service = new();
     private string _variableCountInput = "3";
     private string _functionNumberInput = "11";
-    private string _formulaInput = "x1 -> x2";
-    private string _errorMessage = "";
+    private string _formulaInput = AntifraudRule;
+    private string _numberError = "";
+    private string _formulaError = "";
     private string _expandedFormula = "";
-    private FunctionResultViewModel? _result;
+    private FunctionResultViewModel? _numberResult;
+    private FunctionResultViewModel? _formulaResult;
+    private string _currentRule = TariffRule;
+    private string _proposedRule = "p";
+    private string _comparisonContext = "";
+    private string _comparisonResult = "";
     private int _selectedTabIndex;
 
     public string VariableCountInput
@@ -96,6 +105,7 @@ public sealed class Lab4WorkbenchViewModel : ViewModelBase
             if (SetProperty(ref _variableCountInput, value))
             {
                 OnPropertyChanged(nameof(NumberRange));
+                OnPropertyChanged(nameof(NumberContext));
                 CommandManager.InvalidateRequerySuggested();
             }
         }
@@ -119,15 +129,41 @@ public sealed class Lab4WorkbenchViewModel : ViewModelBase
     };
 
     public string DisplayLimitHint =>
-        $"До {DisplayVariableLimit} переменных ({1 << DisplayVariableLimit} строк).";
+        $"До {DisplayVariableLimit} признаков ({1 << DisplayVariableLimit} сочетаний).";
+
+    public string NumberContext => TryGetVariableCount(out int variables) && variables == 3
+        ? "x1: есть блокировка. x2: запрошено подтверждение. x3: клиент подтвердил операцию. f = 1: операцию можно продолжить."
+        : "Порядок признаков задаётся столбцами x1, x2 и далее. Единица в столбце f разрешает продолжить операцию.";
 
     private long? MaxFunctionNumber => TryGetVariableCount(out int variables)
         ? BooleanFunctionService.GetMaxFunctionNumber(variables)
         : null;
-    public string FormulaInput { get => _formulaInput; set => SetProperty(ref _formulaInput, value); }
-    public string ErrorMessage { get => _errorMessage; private set => SetProperty(ref _errorMessage, value); }
+    public string FormulaInput
+    {
+        get => _formulaInput;
+        set
+        {
+            if (SetProperty(ref _formulaInput, value))
+                OnPropertyChanged(nameof(FormulaContext));
+        }
+    }
+
+    public string FormulaContext => FormulaInput.Trim() switch
+    {
+        AntifraudRule => "p: сумма больше 5 000 ₽ по данным сверки. q: операция с лимитом или комиссией. r: клиент подтвердил операцию.",
+        ConfirmationRule => "x1: операция требует подтверждения. x2: клиент подтвердил операцию.",
+        _ => "В формуле каждый признак обозначает условие операции. Например, r может означать, что клиент подтвердил платёж."
+    };
+
+    public string NumberError { get => _numberError; private set => SetProperty(ref _numberError, value); }
+    public string FormulaError { get => _formulaError; private set => SetProperty(ref _formulaError, value); }
     public string ExpandedFormula { get => _expandedFormula; private set => SetProperty(ref _expandedFormula, value); }
-    public FunctionResultViewModel? Result { get => _result; private set => SetProperty(ref _result, value); }
+    public FunctionResultViewModel? NumberResult { get => _numberResult; private set => SetProperty(ref _numberResult, value); }
+    public FunctionResultViewModel? FormulaResult { get => _formulaResult; private set => SetProperty(ref _formulaResult, value); }
+    public string CurrentRule { get => _currentRule; set { if (SetProperty(ref _currentRule, value)) ComparisonResult = ""; } }
+    public string ProposedRule { get => _proposedRule; set { if (SetProperty(ref _proposedRule, value)) ComparisonResult = ""; } }
+    public string ComparisonContext { get => _comparisonContext; private set => SetProperty(ref _comparisonContext, value); }
+    public string ComparisonResult { get => _comparisonResult; private set => SetProperty(ref _comparisonResult, value); }
     public int SelectedTabIndex { get => _selectedTabIndex; set => SetProperty(ref _selectedTabIndex, value); }
 
     public ICommand ComputeNumberCommand { get; }
@@ -136,6 +172,9 @@ public sealed class Lab4WorkbenchViewModel : ViewModelBase
     public ICommand ComputeFormulaCommand { get; }
     public ICommand NumberPresetCommand { get; }
     public ICommand FormulaPresetCommand { get; }
+    public ICommand AntifraudPresetCommand { get; }
+    public ICommand CompareRulesCommand { get; }
+    public ICommand ComparisonPresetCommand { get; }
 
     public Lab4WorkbenchViewModel()
     {
@@ -152,31 +191,35 @@ public sealed class Lab4WorkbenchViewModel : ViewModelBase
             direction => MaxFunctionNumber is long max && CanStep(FunctionNumberInput, 0, max, direction));
         ComputeFormulaCommand = new RelayCommand(ComputeFormula);
         NumberPresetCommand = new RelayCommand(() => { VariableCountInput = "3"; FunctionNumberInput = "11"; ComputeNumber(); });
-        FormulaPresetCommand = new RelayCommand(() => { FormulaInput = "x1 -> x2"; ComputeFormula(); });
+        FormulaPresetCommand = new RelayCommand(() => { FormulaInput = ConfirmationRule; ComputeFormula(); });
+        AntifraudPresetCommand = new RelayCommand(() => SelectPreset(Lab4PresetKeys.AntifraudImplication));
+        CompareRulesCommand = new RelayCommand(CompareRules);
+        ComparisonPresetCommand = new RelayCommand(key => LoadComparisonPreset(key as string));
+        LoadComparisonPreset(Lab4PresetKeys.TariffEquivalence);
         ComputeNumber();
     }
 
     private void ComputeNumber()
     {
-        ClearErrors();
+        NumberError = "";
         if (!TryGetVariableCount(out int variables))
         {
-            ErrorMessage = $"Введите от {BooleanFunctionService.MinVariables} до {DisplayVariableLimit} переменных.";
-            Result = null;
+            NumberError = $"Введите от {BooleanFunctionService.MinVariables} до {DisplayVariableLimit} признаков.";
+            NumberResult = null;
             return;
         }
         if (!long.TryParse(FunctionNumberInput, out long number) || number < 0)
         {
-            ErrorMessage = "Номер функции должен быть неотрицательным целым числом.";
-            Result = null;
+            NumberError = "Номер правила должен быть неотрицательным целым числом.";
+            NumberResult = null;
             return;
         }
         try
         {
             var (table, forms) = _service.ComputeFromNumber(variables, number);
-            Result = new FunctionResultViewModel(table, forms, $"Номер функции: {number}. Наборов: {table.RowCount}.");
+            NumberResult = new FunctionResultViewModel(table, forms, $"Правило {number}. Сочетаний признаков: {table.RowCount}.");
         }
-        catch (ArgumentOutOfRangeException ex) { ErrorMessage = ex.Message; Result = null; }
+        catch (ArgumentOutOfRangeException ex) { NumberError = ex.Message; NumberResult = null; }
     }
 
     private bool TryGetVariableCount(out int variables) =>
@@ -199,8 +242,14 @@ public sealed class Lab4WorkbenchViewModel : ViewModelBase
 
     private void ComputeFormula()
     {
-        ClearErrors();
-        if (string.IsNullOrWhiteSpace(FormulaInput)) { ErrorMessage = "Введите логическую формулу."; Result = null; return; }
+        FormulaError = "";
+        ExpandedFormula = "";
+        if (string.IsNullOrWhiteSpace(FormulaInput))
+        {
+            FormulaError = "Введите условие проведения операции.";
+            FormulaResult = null;
+            return;
+        }
         try
         {
             var computed = _service.ComputeFromFormula(FormulaInput, DisplayVariableLimit);
@@ -209,14 +258,41 @@ public sealed class Lab4WorkbenchViewModel : ViewModelBase
                 : FormulaInput.Contains('^') ? "Развёртывание: A ^ B ≡ (A & !B) | (!A & B)"
                 : FormulaInput.Contains('=') ? "Развёртывание: A = B ≡ (!A | B) & (!B | A)"
                 : "";
-            Result = new FunctionResultViewModel(computed.Table, computed.DnfKnf,
-                $"Наборов: {computed.Table.RowCount}. Обратная польская запись: {string.Join(" ", computed.RpnTokens.Select(token => token.Value))}");
+            FormulaResult = new FunctionResultViewModel(computed.Table, computed.DnfKnf,
+                $"Сочетаний признаков: {computed.Table.RowCount}. Обратная польская запись: {string.Join(" ", computed.RpnTokens.Select(token => token.Value))}");
         }
-        catch (FormatException ex) { ErrorMessage = ex.Message; Result = null; }
-        catch (ArgumentException ex) { ErrorMessage = ex.Message; Result = null; }
+        catch (FormatException ex) { FormulaError = ex.Message; FormulaResult = null; }
+        catch (ArgumentException ex) { FormulaError = ex.Message; FormulaResult = null; }
     }
 
-    private void ClearErrors() { ErrorMessage = ""; ExpandedFormula = ""; }
+    private void CompareRules()
+    {
+        try
+        {
+            var result = _service.CheckEquivalence(CurrentRule, ProposedRule, DisplayVariableLimit);
+            ComparisonResult = result.AreEquivalent
+                ? "Правила дают одинаковые решения на всех сочетаниях признаков. Контр-слова нет."
+                : $"Правила расходятся. Первое контр-слово: {result.CounterwordText()}";
+        }
+        catch (Exception ex) when (ex is FormatException or ArgumentException)
+        {
+            ComparisonResult = ex.Message;
+        }
+    }
+
+    private void LoadComparisonPreset(string? key)
+    {
+        (CurrentRule, ProposedRule, ComparisonContext) = key switch
+        {
+            Lab4PresetKeys.CounterExample => ("p | q", "p & q",
+                "Запуск проверки: p означает сумму больше 5 000 ₽, q означает операцию с лимитом или комиссией. Единица означает, что проверка запускается."),
+            "confirmation" => (ConfirmationRule, "!x1 | x2",
+                "Подтверждение клиента: x1 означает, что подтверждение требуется, x2 означает, что оно получено."),
+            _ => (TariffRule, "p",
+                "Оплата услуги: p означает, что средств достаточно, q означает, что применён кэшбэк. Проверьте, можно ли упростить условие допуска.")
+        };
+        CompareRules();
+    }
 
     public void SelectPreset(string presetKey)
     {
@@ -225,11 +301,16 @@ public sealed class Lab4WorkbenchViewModel : ViewModelBase
             SelectedTabIndex = 0;
             NumberPresetCommand.Execute(null);
         }
-        else if (presetKey is Lab4PresetKeys.AntifraudImplication or Lab4PresetKeys.TariffEquivalence)
+        else if (presetKey == Lab4PresetKeys.AntifraudImplication)
         {
             SelectedTabIndex = 1;
-            FormulaInput = presetKey == Lab4PresetKeys.AntifraudImplication ? "(p | q) -> r" : "(p & q) | (p & !q)";
+            FormulaInput = AntifraudRule;
             ComputeFormula();
+        }
+        else if (presetKey is Lab4PresetKeys.TariffEquivalence or Lab4PresetKeys.CounterExample)
+        {
+            SelectedTabIndex = 2;
+            LoadComparisonPreset(presetKey);
         }
     }
 }

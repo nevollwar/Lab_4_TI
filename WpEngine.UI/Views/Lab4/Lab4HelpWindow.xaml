@@ -44,7 +44,7 @@
             <StackPanel>
                 <TextBlock Text="СПРАВКА ПО ЛАБОРАТОРНОЙ РАБОТЕ № 4"
                            Style="{StaticResource HelpHeading}" FontSize="11" Margin="0,0,0,4" />
-                <TextBlock Text="Булева логика" FontFamily="{StaticResource DisplayFont}"
+                <TextBlock Text="Инструкция аудитора ночной смены" FontFamily="{StaticResource DisplayFont}"
                            FontSize="18" FontWeight="SemiBold" Foreground="{StaticResource TextPrimary}" />
             </StackPanel>
         </Border>
@@ -53,24 +53,24 @@
             <StackPanel Margin="0,0,8,0">
                 <Border Style="{StaticResource HelpCard}">
                     <StackPanel>
-                        <TextBlock Text="Функция по номеру" Style="{StaticResource HelpHeading}" />
+                        <TextBlock Text="Правило из журнала" Style="{StaticResource HelpHeading}" />
                         <TextBlock Style="{StaticResource HelpText}"
-                                   Text="Задайте число переменных и номер функции, затем нажмите «Построить». Числа можно менять кнопками − и + или стрелками вверх и вниз. Допустимый диапазон номера показан под полями." />
+                                   Text="Введите число признаков и номер правила, затем нажмите «Восстановить правило». Числа можно менять кнопками − и + или стрелками вверх и вниз." />
                         <TextBlock Style="{StaticResource HelpText}" Margin="0,6,0,0"
-                                   Text="Попробуйте «Пример: функция 11». Для трёх переменных функция равна 1 на наборах 000, 001 и 011. Набор 000 соответствует младшему биту номера." />
+                                   Text="«Правило 11 из журнала» допускает операцию без блокировки, если подтверждение не запрошено или уже получено. Это наборы 000, 001 и 011. Набор 000 соответствует младшему биту номера." />
                         <TextBlock Style="{StaticResource HelpText}" Margin="0,6,0,0"
                                    Text="Каждая новая переменная удваивает число строк. Окно ограничивает размер расчёта, а для больших номеров верхнюю границу задаёт формат 64-битного целого. Наборы, для которых в номере не хватает битов, получают значение 0." />
                     </StackPanel>
                 </Border>
                 <Border Style="{StaticResource HelpCard}">
                     <StackPanel>
-                        <TextBlock Text="Функция по формуле" Style="{StaticResource HelpHeading}" />
+                        <TextBlock Text="Антифрод" Style="{StaticResource HelpHeading}" />
                         <TextBlock Style="{StaticResource HelpText}"
-                                   Text="Введите формулу и нажмите «Разобрать и вычислить». Скобки задают порядок действий. Под полем перечислены доступные операторы." />
+                                   Text="Выберите «Крупные и лимитные операции» после сверки журнала или введите своё условие. Нажмите «Проверить условие». Под полем перечислены доступные операторы." />
                         <TextBlock Style="{StaticResource HelpText}" Margin="0,6,0,0">
-                            <Run Text="Пример с импликацией: " />
+                            <Run Text="В правиле «Подтверждение клиента» формула " />
                             <Run Text="x1 -&gt; x2" FontFamily="{StaticResource CodeFont}" />
-                            <Run Text=" ложна только при x1 = 1 и x2 = 0." />
+                            <Run Text=" ложна, когда подтверждение требуется, но клиент его не дал." />
                         </TextBlock>
                     </StackPanel>
                 </Border>
@@ -83,9 +83,9 @@
                 </Border>
                 <Border Style="{StaticResource HelpCard}">
                     <StackPanel>
-                        <TextBlock Text="Сравнение функций" Style="{StaticResource HelpHeading}" />
+                        <TextBlock Text="Сверка правил" Style="{StaticResource HelpHeading}" />
                         <TextBlock Style="{StaticResource HelpText}"
-                                   Text="Для проверки эквивалентности сравнивают значения двух функций на всех наборах. Первый набор, на котором значения различаются, называют контр-словом. Вкладка пока в разработке." />
+                                   Text="Сопоставьте действующее правило с предлагаемым. Например, для оплаты с кэшбэком проверьте, можно ли заменить исходное условие проверкой достаточности средств. Если решения различаются, экран покажет первое сочетание признаков, на котором это видно. Это контр-слово." />
                     </StackPanel>
                 </Border>
             </StackPanel>

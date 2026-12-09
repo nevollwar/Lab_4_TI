@@ -174,8 +174,8 @@
                                  Checked="LabTab_Checked"
                                  Tag="4">
                         <StackPanel>
-                            <TextBlock Text="ЛР-4. Булева логика" FontSize="13.5" />
-                            <TextBlock Text="Таблицы истинности, ДНФ и КНФ" FontSize="11" Foreground="{StaticResource TextMuted}" FontWeight="Normal" />
+                            <TextBlock Text="ЛР-4. Правила операций" FontSize="13.5" />
+                            <TextBlock Text="Антифрод и сверка правил" FontSize="11" Foreground="{StaticResource TextMuted}" FontWeight="Normal" />
                         </StackPanel>
                     </RadioButton>
                 </StackPanel>

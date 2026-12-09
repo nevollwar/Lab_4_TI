@@ -32,6 +32,7 @@ public partial class MainWindow : Window
         PaymentView.OpenInLoopsRequested += JumpFromBankToLoops;
         WpView.OpenInLab4Requested += () => JumpToLab4WithPreset(Lab4PresetKeys.TariffEquivalence);
         LoopsViewControl.OpenInLab4Requested += () => JumpToLab4WithPreset(Lab4PresetKeys.AntifraudImplication);
+        StoryView.OpenAntifraudRequested += () => JumpToLab4WithPreset(Lab4PresetKeys.AntifraudImplication);
         Lab4Host.NavigateToLabRequested += NavigateToSection;
 
         SelectLab(0);
@@ -163,7 +164,7 @@ public partial class MainWindow : Window
             1 => ("ЛР-1 · Платежи и переводы", "· выполнение операций с контролем контрактов Pre/Post и SQLite", "ТверьБанк — ЛР-1: платежи"),
             2 => ("ЛР-2 · Калькулятор wp", "· вывод слабейшего предусловия, Def и триад Хоара", "ТверьБанк — ЛР-2: калькулятор wp"),
             3 => ("ЛР-3 · Верификатор циклов", "· аудит журнала транзакций, инвариант Inv и вариант t", "ТверьБанк — ЛР-3: циклы"),
-            4 => ("ЛР-4. Булева логика", "Таблицы истинности, ДНФ и КНФ", "ТверьБанк. ЛР-4. Булева логика"),
+            4 => ("ЛР-4. Правила операций", "Аудит ночной смены", "ТверьБанк. ЛР-4. Правила операций"),
             _ => ("ТверьБанк", string.Empty, "ТверьБанк — платёжная система")
         };
 

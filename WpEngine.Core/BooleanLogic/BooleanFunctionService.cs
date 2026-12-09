@@ -61,7 +61,7 @@ public sealed class BooleanFunctionService
     /// Проверяет эквивалентность двух формул.
     /// Переменные обеих формул объединяются и сортируются.
     /// </summary>
-    public EquivalenceResult CheckEquivalence(string formula1, string formula2)
+    public EquivalenceResult CheckEquivalence(string formula1, string formula2, int maxVariables = MaxVariables)
     {
         List<BoolToken> rpn1 = _parser.ToRpn(_lexer.Tokenize(formula1));
         List<BoolToken> rpn2 = _parser.ToRpn(_lexer.Tokenize(formula2));
@@ -72,6 +72,10 @@ public sealed class BooleanFunctionService
             .Distinct(StringComparer.Ordinal)
             .OrderBy(v => v, StringComparer.Ordinal)
             .ToList();
+
+        if (vars.Count > maxVariables)
+            throw new ArgumentOutOfRangeException(nameof(formula2),
+                $"В двух правилах {vars.Count} разных признаков. Для сравнения допустимо не более {maxVariables}.");
 
         TruthTableResult t1 = BuildWithVariables(rpn1, vars);
         TruthTableResult t2 = BuildWithVariables(rpn2, vars);

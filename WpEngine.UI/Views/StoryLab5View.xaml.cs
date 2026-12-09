@@ -7,6 +7,7 @@ namespace WpEngine.UI.Views;
 public partial class StoryLab5View : UserControl
 {
     public StoryLab5ViewModel ViewModel { get; } = new();
+    public event Action? OpenAntifraudRequested;
 
     public StoryLab5View()
     {
@@ -22,4 +23,6 @@ public partial class StoryLab5View : UserControl
         int opIndex = sender is Button btn && btn.Tag is int idx ? idx : 0;
         ViewModel.FocusChapter1Operation(opIndex);
     }
+
+    private void OpenAntifraud_Click(object sender, RoutedEventArgs e) => OpenAntifraudRequested?.Invoke();
 }
