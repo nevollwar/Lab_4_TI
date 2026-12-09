@@ -1,0 +1,7 @@
+<Project>
+  <!-- Защита от несовместимости C# Dev Kit (.NET 10 MSBuild task) с установленным .NET 8/9 SDK -->
+  <PropertyGroup>
+    <CustomAfterMicrosoftCommonTargets></CustomAfterMicrosoftCommonTargets>
+    <CustomAfterMicrosoftCommonCrossTargetingTargets></CustomAfterMicrosoftCommonCrossTargetingTargets>
+  </PropertyGroup>
+</Project>

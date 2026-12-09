@@ -1,0 +1,65 @@
+<UserControl x:Class="WpEngine.UI.Views.Lab4HostView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             mc:Ignorable="d"
+             d:DesignHeight="760" d:DesignWidth="1120"
+             Background="{StaticResource BgCanvas}"
+             FontFamily="{StaticResource MainFont}"
+             UseLayoutRounding="True"
+             SnapsToDevicePixels="True">
+
+    <Grid>
+        <!-- Сюда подключается готовый модуль ЛР-4 через AttachModule(...) -->
+        <ContentControl x:Name="RealModuleContainer" Visibility="Collapsed" />
+
+        <!-- Аккуратная заглушка до завершения разработки ЛР-4 -->
+        <Border x:Name="PlaceholderRoot"
+                Background="{StaticResource BgPanel}"
+                BorderBrush="{StaticResource BorderBase}"
+                BorderThickness="1"
+                CornerRadius="18"
+                Padding="32,28"
+                MaxWidth="520"
+                HorizontalAlignment="Center"
+                VerticalAlignment="Center"
+                Effect="{StaticResource SurfaceShadow}">
+            <StackPanel HorizontalAlignment="Center">
+                <Border Background="{StaticResource BgTonal}"
+                        CornerRadius="12"
+                        Padding="14,6"
+                        HorizontalAlignment="Center"
+                        Margin="0,0,0,14">
+                    <TextBlock Text="ЛР-4 · слот интеграции"
+                               FontFamily="{StaticResource CodeFont}"
+                               FontSize="12"
+                               FontWeight="SemiBold"
+                               Foreground="{StaticResource BrandPrimary}" />
+                </Border>
+
+                <TextBlock Text="Модуль ЛР-4 в разработке"
+                           FontFamily="{StaticResource DisplayFont}"
+                           FontWeight="SemiBold"
+                           FontSize="18"
+                           Foreground="{StaticResource TextPrimary}"
+                           HorizontalAlignment="Center"
+                           Margin="0,0,0,8" />
+
+                <TextBlock Text="Вкладка оставлена для последующего подключения модуля ЛР-4 от команды разработки через метод AttachModule."
+                           FontSize="13"
+                           Foreground="{StaticResource TextSecondary}"
+                           TextWrapping="Wrap"
+                           TextAlignment="Center"
+                           LineHeight="19"
+                           Margin="0,0,0,18" />
+
+                <Button Content="← Вернуться в ЛР-5"
+                        Style="{StaticResource TonalButton}"
+                        HorizontalAlignment="Center"
+                        Padding="16,8"
+                        Click="BackToLab5_Click" />
+            </StackPanel>
+        </Border>
+    </Grid>
+</UserControl>

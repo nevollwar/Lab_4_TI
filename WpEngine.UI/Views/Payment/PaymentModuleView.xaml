@@ -1,0 +1,235 @@
+<UserControl x:Class="WpEngine.UI.Views.Payment.PaymentModuleView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:payVm="clr-namespace:WpEngine.UI.ViewModels.Payment"
+             mc:Ignorable="d"
+             d:DataContext="{d:DesignInstance Type=payVm:PaymentModuleViewModel, IsDesignTimeCreatable=False}"
+             d:DesignHeight="760" d:DesignWidth="1120"
+             Background="{StaticResource BgCanvas}"
+             FontFamily="{StaticResource MainFont}">
+
+    <Grid Margin="22,14,22,16">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="*" />
+        </Grid.RowDefinitions>
+
+        <!-- Выбор банковской операции (горизонтальная панель вместо двойного сайдбара) -->
+        <Border Grid.Row="0"
+                Background="{StaticResource BgPanel}"
+                BorderBrush="{StaticResource BorderBase}"
+                BorderThickness="1"
+                CornerRadius="16"
+                Padding="14,10"
+                Margin="0,0,0,12"
+                Effect="{StaticResource SurfaceShadow}">
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="Auto" />
+                </Grid.ColumnDefinitions>
+
+                <ListBox Grid.Column="0"
+                         ItemsSource="{Binding Operations}"
+                         SelectedItem="{Binding SelectedOperation}"
+                         Background="Transparent"
+                         BorderThickness="0"
+                         ScrollViewer.HorizontalScrollBarVisibility="Disabled"
+                         FocusVisualStyle="{x:Null}"
+                         VerticalAlignment="Center">
+                    <ListBox.ItemsPanel>
+                        <ItemsPanelTemplate>
+                            <StackPanel Orientation="Horizontal" />
+                        </ItemsPanelTemplate>
+                    </ListBox.ItemsPanel>
+                    <ListBox.ItemContainerStyle>
+                        <Style TargetType="ListBoxItem">
+                            <Setter Property="Cursor" Value="Hand" />
+                            <Setter Property="FocusVisualStyle" Value="{x:Null}" />
+                            <Setter Property="Foreground" Value="{StaticResource TextSecondary}" />
+                            <Setter Property="FontWeight" Value="Medium" />
+                            <Setter Property="Margin" Value="0,0,6,0" />
+                            <Setter Property="Template">
+                                <Setter.Value>
+                                    <ControlTemplate TargetType="ListBoxItem">
+                                        <Border x:Name="pill"
+                                                Background="{StaticResource BgTonal}"
+                                                CornerRadius="12"
+                                                Padding="14,8"
+                                                SnapsToDevicePixels="True">
+                                            <ContentPresenter />
+                                        </Border>
+                                        <ControlTemplate.Triggers>
+                                            <Trigger Property="IsMouseOver" Value="True">
+                                                <Setter TargetName="pill" Property="Background" Value="#E8F0FE" />
+                                                <Setter Property="Foreground" Value="{StaticResource TextPrimary}" />
+                                            </Trigger>
+                                            <Trigger Property="IsSelected" Value="True">
+                                                <Setter TargetName="pill" Property="Background" Value="#0B57D0" />
+                                                <Setter Property="Foreground" Value="#FFFFFF" />
+                                                <Setter Property="FontWeight" Value="SemiBold" />
+                                            </Trigger>
+                                        </ControlTemplate.Triggers>
+                                    </ControlTemplate>
+                                </Setter.Value>
+                            </Setter>
+                        </Style>
+                    </ListBox.ItemContainerStyle>
+                    <ListBox.ItemTemplate>
+                        <DataTemplate>
+                            <TextBlock Text="{Binding Title}" FontSize="13" />
+                        </DataTemplate>
+                    </ListBox.ItemTemplate>
+                </ListBox>
+
+                <StackPanel Grid.Column="1" Orientation="Horizontal" VerticalAlignment="Center" Margin="12,0,0,0">
+                    <Button Content="Открыть в wp"
+                            Style="{StaticResource TonalButton}"
+                            Margin="0,0,8,0"
+                            Click="OpenInWpButton_Click" />
+                    <Button Content="Аудит в ЛР-3"
+                            Style="{StaticResource TonalButton}"
+                            Margin="0,0,8,0"
+                            Click="OpenInLoopsButton_Click" />
+                    <Button Content="Спецификация контракта"
+                            Style="{StaticResource SecondaryButton}"
+                            Click="ShowContractButton_Click" />
+                </StackPanel>
+            </Grid>
+        </Border>
+
+        <!-- Живой монитор контракта PRE / POST -->
+        <Border Grid.Row="1"
+                Background="{StaticResource BgPanel}"
+                BorderBrush="{StaticResource BorderBase}"
+                BorderThickness="1"
+                CornerRadius="16"
+                Padding="18,13"
+                Margin="0,0,0,14"
+                Effect="{StaticResource SurfaceShadow}">
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="Auto" />
+                    <ColumnDefinition Width="12" />
+                    <ColumnDefinition Width="Auto" />
+                    <ColumnDefinition Width="16" />
+                    <ColumnDefinition Width="*" />
+                </Grid.ColumnDefinitions>
+
+                <!-- Индикатор PRE -->
+                <Border Grid.Column="0"
+                        CornerRadius="10"
+                        Padding="12,7"
+                        BorderThickness="1">
+                    <Border.Style>
+                        <Style TargetType="Border">
+                            <Setter Property="Background" Value="#FDE7E9" />
+                            <Setter Property="BorderBrush" Value="#F6AEA9" />
+                            <Style.Triggers>
+                                <DataTrigger Binding="{Binding SelectedOperation.IsPreValid}" Value="True">
+                                    <Setter Property="Background" Value="#E6F4EA" />
+                                    <Setter Property="BorderBrush" Value="#A8DAB5" />
+                                </DataTrigger>
+                            </Style.Triggers>
+                        </Style>
+                    </Border.Style>
+                    <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                        <TextBlock Text="PRE:"
+                                   FontFamily="{StaticResource CodeFont}"
+                                   FontWeight="Bold"
+                                   FontSize="12"
+                                   Foreground="{StaticResource TextSecondary}"
+                                   Margin="0,0,6,0"
+                                   VerticalAlignment="Center" />
+                        <TextBlock FontFamily="{StaticResource DisplayFont}"
+                                   FontWeight="Bold"
+                                   FontSize="12"
+                                   VerticalAlignment="Center">
+                            <TextBlock.Style>
+                                <Style TargetType="TextBlock">
+                                    <Setter Property="Text" Value="ОШИБКА" />
+                                    <Setter Property="Foreground" Value="#D93025" />
+                                    <Style.Triggers>
+                                        <DataTrigger Binding="{Binding SelectedOperation.IsPreValid}" Value="True">
+                                            <Setter Property="Text" Value="ВЫПОЛНЕНО" />
+                                            <Setter Property="Foreground" Value="#188038" />
+                                        </DataTrigger>
+                                    </Style.Triggers>
+                                </Style>
+                            </TextBlock.Style>
+                        </TextBlock>
+                    </StackPanel>
+                </Border>
+
+                <!-- Индикатор POST -->
+                <Border Grid.Column="2"
+                        CornerRadius="10"
+                        Padding="12,7"
+                        BorderThickness="1">
+                    <Border.Style>
+                        <Style TargetType="Border">
+                            <Setter Property="Background" Value="#F0F4F9" />
+                            <Setter Property="BorderBrush" Value="{StaticResource BorderBase}" />
+                            <Style.Triggers>
+                                <DataTrigger Binding="{Binding SelectedOperation.IsPostValid}" Value="True">
+                                    <Setter Property="Background" Value="#E6F4EA" />
+                                    <Setter Property="BorderBrush" Value="#A8DAB5" />
+                                </DataTrigger>
+                                <DataTrigger Binding="{Binding SelectedOperation.IsPostValid}" Value="False">
+                                    <Setter Property="Background" Value="#FDE7E9" />
+                                    <Setter Property="BorderBrush" Value="#F6AEA9" />
+                                </DataTrigger>
+                            </Style.Triggers>
+                        </Style>
+                    </Border.Style>
+                    <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                        <TextBlock Text="POST:"
+                                   FontFamily="{StaticResource CodeFont}"
+                                   FontWeight="Bold"
+                                   FontSize="12"
+                                   Foreground="{StaticResource TextSecondary}"
+                                   Margin="0,0,6,0"
+                                   VerticalAlignment="Center" />
+                        <TextBlock FontFamily="{StaticResource DisplayFont}"
+                                   FontWeight="Bold"
+                                   FontSize="12"
+                                   VerticalAlignment="Center">
+                            <TextBlock.Style>
+                                <Style TargetType="TextBlock">
+                                    <Setter Property="Text" Value="ОЖИДАНИЕ" />
+                                    <Setter Property="Foreground" Value="{StaticResource TextSecondary}" />
+                                    <Style.Triggers>
+                                        <DataTrigger Binding="{Binding SelectedOperation.IsPostValid}" Value="True">
+                                            <Setter Property="Text" Value="СОБЛЮДЕНО" />
+                                            <Setter Property="Foreground" Value="#188038" />
+                                        </DataTrigger>
+                                        <DataTrigger Binding="{Binding SelectedOperation.IsPostValid}" Value="False">
+                                            <Setter Property="Text" Value="НАРУШЕНО" />
+                                            <Setter Property="Foreground" Value="#D93025" />
+                                        </DataTrigger>
+                                    </Style.Triggers>
+                                </Style>
+                            </TextBlock.Style>
+                        </TextBlock>
+                    </StackPanel>
+                </Border>
+
+                <!-- Текст статуса -->
+                <TextBlock Grid.Column="4"
+                           Text="{Binding SelectedOperation.StatusMessage}"
+                           FontSize="13"
+                           Foreground="{StaticResource TextPrimary}"
+                           TextWrapping="Wrap"
+                           VerticalAlignment="Center" />
+            </Grid>
+        </Border>
+
+        <!-- Контент выбранной операции (TransferView / DepositView / ServicePaymentView) -->
+        <ContentControl Grid.Row="3"
+                        Content="{Binding SelectedOperation}" />
+    </Grid>
+</UserControl>
