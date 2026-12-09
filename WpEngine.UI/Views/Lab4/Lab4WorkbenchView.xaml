@@ -169,8 +169,12 @@
                             </Border>
                             <TextBlock Text="{Binding DnfCost}" Style="{StaticResource Lab4Description}" />
                             <Button Content="Скопировать ДНФ" Command="{Binding CopyDnfCommand}"
-                                    Style="{StaticResource TonalButton}" HorizontalAlignment="Left" Margin="0,10,0,0"
-                                    ToolTip="Скопировать всё выражение ДНФ в буфер обмена." />
+                                    Style="{StaticResource TonalButton}" HorizontalAlignment="Left" Margin="0,10,0,0">
+                                <Button.ToolTip>
+                                    <ToolTip Content="Скопировать всё выражение ДНФ в буфер обмена."
+                                             ContentTemplate="{StaticResource TooltipTextTemplate}" />
+                                </Button.ToolTip>
+                            </Button>
                             <TextBlock Text="{Binding CopyDnfStatus}" Style="{StaticResource Lab4CopyStatus}" />
                         </StackPanel>
                     </Border>
@@ -184,8 +188,12 @@
                             </Border>
                             <TextBlock Text="{Binding KnfCost}" Style="{StaticResource Lab4Description}" />
                             <Button Content="Скопировать КНФ" Command="{Binding CopyKnfCommand}"
-                                    Style="{StaticResource TonalButton}" HorizontalAlignment="Left" Margin="0,10,0,0"
-                                    ToolTip="Скопировать всё выражение КНФ в буфер обмена." />
+                                    Style="{StaticResource TonalButton}" HorizontalAlignment="Left" Margin="0,10,0,0">
+                                <Button.ToolTip>
+                                    <ToolTip Content="Скопировать всё выражение КНФ в буфер обмена."
+                                             ContentTemplate="{StaticResource TooltipTextTemplate}" />
+                                </Button.ToolTip>
+                            </Button>
                             <TextBlock Text="{Binding CopyKnfStatus}" Style="{StaticResource Lab4CopyStatus}" />
                         </StackPanel>
                     </Border>

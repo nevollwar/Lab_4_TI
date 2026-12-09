@@ -60,25 +60,12 @@
                     <Border.ToolTip>
                         <ToolTip Placement="Bottom" VerticalOffset="6">
                             <StackPanel>
-                                <TextBlock Text="Слабейшее предусловие wp(P, R)"
-                                           FontFamily="{StaticResource DisplayFont}"
-                                           FontWeight="SemiBold"
-                                           FontSize="13"
-                                           Foreground="{StaticResource TextPrimary}"
-                                           Margin="0,0,0,4" />
-                                <TextBlock Text="Самое мягкое условие на входные переменные до старта программы P, гарантирующее истинность цели R после её завершения."
-                                           FontSize="12"
-                                           Foreground="{StaticResource TextSecondary}"
-                                           TextWrapping="Wrap"
-                                           LineHeight="17" />
-                                <Border Background="{StaticResource BgTonal}" CornerRadius="8" Padding="10,8" Margin="0,8,0,0">
+                                <TextBlock Text="Слабейшее предусловие wp(P, R)" Style="{StaticResource TooltipTitle}" />
+                                <TextBlock Text="Самое мягкое условие на входные переменные до старта программы P, гарантирующее истинность цели R после её завершения." Style="{StaticResource TooltipBody}" />
+                                <Border Style="{StaticResource TooltipExample}">
                                     <StackPanel>
-                                        <TextBlock Text="Банковский пример" FontSize="11" FontWeight="SemiBold" Foreground="{StaticResource BrandPrimary}" Margin="0,0,0,2" />
-                                        <TextBlock Text="После оплаты услуги на 1200 ₽ с мгновенным кэшбэком 50 ₽ (программа P) баланс карты не должен уйти в минус (цель R: balance ≥ 0). Слабейшее предусловие wp — иметь до оплаты не менее 1150 ₽."
-                                                   FontSize="11.5"
-                                                   Foreground="{StaticResource TextPrimary}"
-                                                   TextWrapping="Wrap"
-                                                   LineHeight="16" />
+                                        <TextBlock Text="Банковский пример" Margin="0,0,0,2" Style="{StaticResource TooltipLabel}" />
+                                        <TextBlock Text="После оплаты услуги на 1200 ₽ с мгновенным кэшбэком 50 ₽ (программа P) баланс карты не должен уйти в минус (цель R: balance ≥ 0). Слабейшее предусловие wp — иметь до оплаты не менее 1150 ₽." Style="{StaticResource TooltipBody}" />
                                     </StackPanel>
                                 </Border>
                             </StackPanel>
@@ -106,30 +93,14 @@
                             <Button.ToolTip>
                                 <ToolTip>
                                     <StackPanel>
-                                        <TextBlock Text="{Binding Title}"
-                                                   FontFamily="{StaticResource DisplayFont}"
-                                                   FontWeight="SemiBold"
-                                                   FontSize="13"
-                                                   Foreground="{StaticResource TextPrimary}"
-                                                   Margin="0,0,0,2" />
+                                        <TextBlock Text="{Binding Title}" Style="{StaticResource TooltipTitle}" />
                                         <TextBlock Text="{Binding Subtitle}"
-                                                   FontSize="11"
-                                                   FontWeight="Medium"
-                                                   Foreground="{StaticResource BrandPrimary}"
-                                                   Margin="0,0,0,5" />
-                                        <TextBlock Text="{Binding Description}"
-                                                   FontSize="12"
-                                                   Foreground="{StaticResource TextSecondary}"
-                                                   TextWrapping="Wrap"
-                                                   LineHeight="17" />
-                                        <Border Background="{StaticResource BgTonal}" CornerRadius="8" Padding="10,8" Margin="0,8,0,0">
+                                                   Margin="0,0,0,5" Style="{StaticResource TooltipLabel}" />
+                                        <TextBlock Text="{Binding Description}" Style="{StaticResource TooltipBody}" />
+                                        <Border Style="{StaticResource TooltipExample}">
                                             <StackPanel>
-                                                <TextBlock Text="Банковский контекст" FontSize="11" FontWeight="SemiBold" Foreground="{StaticResource BrandPrimary}" Margin="0,0,0,2" />
-                                                <TextBlock Text="{Binding RealLifeAnalogy}"
-                                                           FontSize="11.5"
-                                                           Foreground="{StaticResource TextPrimary}"
-                                                           TextWrapping="Wrap"
-                                                           LineHeight="16" />
+                                                <TextBlock Text="Банковский контекст" Margin="0,0,0,2" Style="{StaticResource TooltipLabel}" />
+                                                <TextBlock Text="{Binding RealLifeAnalogy}" Style="{StaticResource TooltipBody}" />
                                             </StackPanel>
                                         </Border>
                                     </StackPanel>
@@ -159,22 +130,10 @@
                     <Button.ToolTip>
                         <ToolTip>
                             <StackPanel>
-                                <TextBlock Text="Экспорт отчёта в Markdown (.md)"
-                                           FontFamily="{StaticResource DisplayFont}"
-                                           FontWeight="SemiBold"
-                                           FontSize="13"
-                                           Foreground="{StaticResource TextPrimary}"
-                                           Margin="0,0,0,4" />
-                                <TextBlock Text="Сохраняет полный отчёт: постусловие, программа, wp, триада Хоара, пошаговый трейс и LaTeX-формулы. Совместим с Word и Overleaf."
-                                           FontSize="12"
-                                           Foreground="{StaticResource TextSecondary}"
-                                           TextWrapping="Wrap"
-                                           LineHeight="17" />
+                                <TextBlock Text="Экспорт отчёта в Markdown (.md)" Style="{StaticResource TooltipTitle}" />
+                                <TextBlock Text="Сохраняет полный отчёт: постусловие, программа, wp, триада Хоара, пошаговый трейс и LaTeX-формулы. Совместим с Word и Overleaf." Style="{StaticResource TooltipBody}" />
                                 <TextBlock Text="Горячая клавиша: Ctrl + S"
-                                           FontSize="11"
-                                           Foreground="{StaticResource BrandPrimary}"
-                                           Margin="0,6,0,0"
-                                           FontWeight="Medium" />
+                                           Margin="0,6,0,0" Style="{StaticResource TooltipLabel}" />
                             </StackPanel>
                         </ToolTip>
                     </Button.ToolTip>
@@ -226,12 +185,12 @@
                                 <Border.ToolTip>
                                     <ToolTip>
                                         <StackPanel>
-                                            <TextBlock Text="Целевое постусловие (R / Post)" FontFamily="{StaticResource DisplayFont}" FontWeight="SemiBold" FontSize="13" Foreground="{StaticResource TextPrimary}" Margin="0,0,0,4" />
-                                            <TextBlock Text="Логическое условие, которое обязано выполняться после завершения программы. Поддерживаются &gt;, &lt;, &gt;=, &lt;=, ==, !=, &amp;&amp;, ||, !." FontSize="12" Foreground="{StaticResource TextSecondary}" TextWrapping="Wrap" LineHeight="17" />
-                                            <Border Background="{StaticResource BgTonal}" CornerRadius="8" Padding="10,8" Margin="0,8,0,0">
+                                            <TextBlock Text="Целевое постусловие (R / Post)" Style="{StaticResource TooltipTitle}" />
+                                            <TextBlock Text="Логическое условие, которое обязано выполняться после завершения программы. Поддерживаются &gt;, &lt;, &gt;=, &lt;=, ==, !=, &amp;&amp;, ||, !." Style="{StaticResource TooltipBody}" />
+                                            <Border Style="{StaticResource TooltipExample}">
                                                 <StackPanel>
-                                                    <TextBlock Text="Банковский пример" FontSize="11" FontWeight="SemiBold" Foreground="{StaticResource BrandPrimary}" Margin="0,0,0,2" />
-                                                    <TextBlock Text="После списания оплаты баланс счёта не должен уйти в овердрафт (balance &gt;= 0)." FontSize="11.5" Foreground="{StaticResource TextPrimary}" TextWrapping="Wrap" LineHeight="16" />
+                                                    <TextBlock Text="Банковский пример" Margin="0,0,0,2" Style="{StaticResource TooltipLabel}" />
+                                                    <TextBlock Text="После списания оплаты баланс счёта не должен уйти в овердрафт (balance &gt;= 0)." Style="{StaticResource TooltipBody}" />
                                                 </StackPanel>
                                             </Border>
                                         </StackPanel>
@@ -279,12 +238,12 @@
                                 <Border.ToolTip>
                                     <ToolTip>
                                         <StackPanel>
-                                            <TextBlock Text="Код программы (P)" FontFamily="{StaticResource DisplayFont}" FontWeight="SemiBold" FontSize="13" Foreground="{StaticResource TextPrimary}" Margin="0,0,0,4" />
-                                            <TextBlock Text="Присваивания (x := e) и ветвления if (B) { S1 } else { S2 }. Анализируется снизу вверх: от последней строки к первой." FontSize="12" Foreground="{StaticResource TextSecondary}" TextWrapping="Wrap" LineHeight="17" />
-                                            <Border Background="{StaticResource BgTonal}" CornerRadius="8" Padding="10,8" Margin="0,8,0,0">
+                                            <TextBlock Text="Код программы (P)" Style="{StaticResource TooltipTitle}" />
+                                            <TextBlock Text="Присваивания (x := e) и ветвления if (B) { S1 } else { S2 }. Анализируется снизу вверх: от последней строки к первой." Style="{StaticResource TooltipBody}" />
+                                            <Border Style="{StaticResource TooltipExample}">
                                                 <StackPanel>
-                                                    <TextBlock Text="Банковский пример" FontSize="11" FontWeight="SemiBold" Foreground="{StaticResource BrandPrimary}" Margin="0,0,0,2" />
-                                                    <TextBlock Text="Как банковская выписка: чтобы узнать, сколько денег было до покупок, мы отматываем операции списания и кэшбэка от конца к началу." FontSize="11.5" Foreground="{StaticResource TextPrimary}" TextWrapping="Wrap" LineHeight="16" />
+                                                    <TextBlock Text="Банковский пример" Margin="0,0,0,2" Style="{StaticResource TooltipLabel}" />
+                                                    <TextBlock Text="Как банковская выписка: чтобы узнать, сколько денег было до покупок, мы отматываем операции списания и кэшбэка от конца к началу." Style="{StaticResource TooltipBody}" />
                                                 </StackPanel>
                                             </Border>
                                         </StackPanel>
@@ -346,8 +305,8 @@
                                                             <Setter.Value>
                                                                 <ToolTip>
                                                                     <StackPanel>
-                                                                        <TextBlock Text="Ошибка в этой строке" FontFamily="{StaticResource DisplayFont}" FontWeight="SemiBold" FontSize="12.5" Foreground="#B3261E" Margin="0,0,0,3" />
-                                                                        <TextBlock Text="{Binding ErrorMessage}" FontSize="12" Foreground="{StaticResource TextPrimary}" TextWrapping="Wrap" LineHeight="16" />
+                                                                        <TextBlock Text="Ошибка в этой строке" Foreground="#B3261E" Style="{StaticResource TooltipTitle}" />
+                                                                        <TextBlock Text="{Binding ErrorMessage}" Style="{StaticResource TooltipBody}" />
                                                                     </StackPanel>
                                                                 </ToolTip>
                                                             </Setter.Value>
@@ -407,8 +366,8 @@
                                 <Button.ToolTip>
                                     <ToolTip>
                                         <StackPanel>
-                                            <TextBlock Text="Присваивание (x := e)" FontFamily="{StaticResource DisplayFont}" FontWeight="SemiBold" FontSize="12.5" Foreground="{StaticResource TextPrimary}" Margin="0,0,0,3" />
-                                            <TextBlock Text="Вставляет шаблон списания со счёта и заменяет переменную в постусловии R на выражение e." FontSize="11.5" Foreground="{StaticResource TextSecondary}" TextWrapping="Wrap" />
+                                            <TextBlock Text="Присваивание (x := e)" Style="{StaticResource TooltipTitle}" />
+                                            <TextBlock Text="Вставляет шаблон списания со счёта и заменяет переменную в постусловии R на выражение e." Style="{StaticResource TooltipBody}" />
                                         </StackPanel>
                                     </ToolTip>
                                 </Button.ToolTip>
@@ -420,8 +379,8 @@
                                 <Button.ToolTip>
                                     <ToolTip>
                                         <StackPanel>
-                                            <TextBlock Text="Условное ветвление (if-else)" FontFamily="{StaticResource DisplayFont}" FontWeight="SemiBold" FontSize="12.5" Foreground="{StaticResource TextPrimary}" Margin="0,0,0,3" />
-                                            <TextBlock Text="Проверяет обе ветки: (B ∧ wp(S1, R)) ∨ (¬B ∧ wp(S2, R))." FontSize="11.5" Foreground="{StaticResource TextSecondary}" TextWrapping="Wrap" />
+                                            <TextBlock Text="Условное ветвление (if-else)" Style="{StaticResource TooltipTitle}" />
+                                            <TextBlock Text="Проверяет обе ветки: (B ∧ wp(S1, R)) ∨ (¬B ∧ wp(S2, R))." Style="{StaticResource TooltipBody}" />
                                         </StackPanel>
                                     </ToolTip>
                                 </Button.ToolTip>
@@ -433,8 +392,8 @@
                                 <Button.ToolTip>
                                     <ToolTip>
                                         <StackPanel>
-                                            <TextBlock Text="Модуль числа abs(x)" FontFamily="{StaticResource DisplayFont}" FontWeight="SemiBold" FontSize="12.5" Foreground="{StaticResource TextPrimary}" Margin="0,0,0,3" />
-                                            <TextBlock Text="Абсолютная величина выражения без учёта знака." FontSize="11.5" Foreground="{StaticResource TextSecondary}" TextWrapping="Wrap" />
+                                            <TextBlock Text="Модуль числа abs(x)" Style="{StaticResource TooltipTitle}" />
+                                            <TextBlock Text="Абсолютная величина выражения без учёта знака." Style="{StaticResource TooltipBody}" />
                                         </StackPanel>
                                     </ToolTip>
                                 </Button.ToolTip>
@@ -446,8 +405,8 @@
                                 <Button.ToolTip>
                                     <ToolTip>
                                         <StackPanel>
-                                            <TextBlock Text="Логическое И (&amp;&amp; / ∧)" FontFamily="{StaticResource DisplayFont}" FontWeight="SemiBold" FontSize="12.5" Foreground="{StaticResource TextPrimary}" Margin="0,0,0,3" />
-                                            <TextBlock Text="Одновременное выполнение обоих условий." FontSize="11.5" Foreground="{StaticResource TextSecondary}" TextWrapping="Wrap" />
+                                            <TextBlock Text="Логическое И (&amp;&amp; / ∧)" Style="{StaticResource TooltipTitle}" />
+                                            <TextBlock Text="Одновременное выполнение обоих условий." Style="{StaticResource TooltipBody}" />
                                         </StackPanel>
                                     </ToolTip>
                                 </Button.ToolTip>
@@ -459,8 +418,8 @@
                                 <Button.ToolTip>
                                     <ToolTip>
                                         <StackPanel>
-                                            <TextBlock Text="Логическое ИЛИ (|| / ∨)" FontFamily="{StaticResource DisplayFont}" FontWeight="SemiBold" FontSize="12.5" Foreground="{StaticResource TextPrimary}" Margin="0,0,0,3" />
-                                            <TextBlock Text="Выполнение хотя бы одного из двух условий." FontSize="11.5" Foreground="{StaticResource TextSecondary}" TextWrapping="Wrap" />
+                                            <TextBlock Text="Логическое ИЛИ (|| / ∨)" Style="{StaticResource TooltipTitle}" />
+                                            <TextBlock Text="Выполнение хотя бы одного из двух условий." Style="{StaticResource TooltipBody}" />
                                         </StackPanel>
                                     </ToolTip>
                                 </Button.ToolTip>
@@ -569,8 +528,8 @@
                                                 <Border.ToolTip>
                                                     <ToolTip>
                                                         <StackPanel>
-                                                            <TextBlock Text="Итоговая формула wp(P, R)" FontFamily="{StaticResource DisplayFont}" FontWeight="SemiBold" FontSize="13" Foreground="{StaticResource TextPrimary}" Margin="0,0,0,4" />
-                                                            <TextBlock Text="Если начальные переменные удовлетворяют этой формуле, программа гарантированно завершится без ошибок и выполнит цель R." FontSize="12" Foreground="{StaticResource TextSecondary}" TextWrapping="Wrap" LineHeight="17" />
+                                                            <TextBlock Text="Итоговая формула wp(P, R)" Style="{StaticResource TooltipTitle}" />
+                                                            <TextBlock Text="Если начальные переменные удовлетворяют этой формуле, программа гарантированно завершится без ошибок и выполнит цель R." Style="{StaticResource TooltipBody}" />
                                                         </StackPanel>
                                                     </ToolTip>
                                                 </Border.ToolTip>
@@ -650,12 +609,12 @@
                                                 <Border.ToolTip>
                                                     <ToolTip>
                                                         <StackPanel>
-                                                            <TextBlock Text="Триада Хоара { Pre } P { Post }" FontFamily="{StaticResource DisplayFont}" FontWeight="SemiBold" FontSize="13" Foreground="{StaticResource TextPrimary}" Margin="0,0,0,4" />
-                                                            <TextBlock Text="Контракт корректности: если до старта выполнено {Pre}, то после выполнения кода P гарантированно выполняется {Post}." FontSize="12" Foreground="{StaticResource TextSecondary}" TextWrapping="Wrap" LineHeight="17" />
-                                                            <Border Background="{StaticResource BgTonal}" CornerRadius="8" Padding="10,8" Margin="0,8,0,0">
+                                                            <TextBlock Text="Триада Хоара { Pre } P { Post }" Style="{StaticResource TooltipTitle}" />
+                                                            <TextBlock Text="Контракт корректности: если до старта выполнено {Pre}, то после выполнения кода P гарантированно выполняется {Post}." Style="{StaticResource TooltipBody}" />
+                                                            <Border Style="{StaticResource TooltipExample}">
                                                                 <StackPanel>
-                                                                    <TextBlock Text="Банковский пример" FontSize="11" FontWeight="SemiBold" Foreground="{StaticResource BrandPrimary}" Margin="0,0,0,2" />
-                                                                    <TextBlock Text="{}{Pre: balance ≥ amount} → P: списание оплаты → {Post: balance ≥ 0}." FontSize="11.5" Foreground="{StaticResource TextPrimary}" TextWrapping="Wrap" LineHeight="16" />
+                                                                    <TextBlock Text="Банковский пример" Margin="0,0,0,2" Style="{StaticResource TooltipLabel}" />
+                                                                    <TextBlock Text="{}{Pre: balance ≥ amount} → P: списание оплаты → {Post: balance ≥ 0}." Style="{StaticResource TooltipBody}" />
                                                                 </StackPanel>
                                                             </Border>
                                                         </StackPanel>
@@ -711,12 +670,12 @@
                                     <Border.ToolTip>
                                         <ToolTip>
                                             <StackPanel>
-                                                <TextBlock Text="Обратный ход: wp(S1; S2, R) = wp(S1, wp(S2, R))" FontFamily="{StaticResource DisplayFont}" FontWeight="SemiBold" FontSize="13" Foreground="{StaticResource TextPrimary}" Margin="0,0,0,4" />
-                                                <TextBlock Text="Мы берём целевое постусловие R и поднимаемся вверх по строкам программы от последнего оператора к первому." FontSize="12" Foreground="{StaticResource TextSecondary}" TextWrapping="Wrap" LineHeight="17" />
-                                                <Border Background="{StaticResource BgTonal}" CornerRadius="8" Padding="10,8" Margin="0,8,0,0">
+                                                <TextBlock Text="Обратный ход: wp(S1; S2, R) = wp(S1, wp(S2, R))" Style="{StaticResource TooltipTitle}" />
+                                                <TextBlock Text="Мы берём целевое постусловие R и поднимаемся вверх по строкам программы от последнего оператора к первому." Style="{StaticResource TooltipBody}" />
+                                                <Border Style="{StaticResource TooltipExample}">
                                                     <StackPanel>
-                                                        <TextBlock Text="Банковский пример" FontSize="11" FontWeight="SemiBold" Foreground="{StaticResource BrandPrimary}" Margin="0,0,0,2" />
-                                                        <TextBlock Text="Целевой остаток ≥ 0 ₽ → отменяем возврат кэшбэка 50 ₽ → отменяем списание перевода и комиссии → получаем минимальный начальный баланс." FontSize="11.5" Foreground="{StaticResource TextPrimary}" TextWrapping="Wrap" LineHeight="16" />
+                                                        <TextBlock Text="Банковский пример" Margin="0,0,0,2" Style="{StaticResource TooltipLabel}" />
+                                                        <TextBlock Text="Целевой остаток ≥ 0 ₽ → отменяем возврат кэшбэка 50 ₽ → отменяем списание перевода и комиссии → получаем минимальный начальный баланс." Style="{StaticResource TooltipBody}" />
                                                     </StackPanel>
                                                 </Border>
                                             </StackPanel>
@@ -758,8 +717,8 @@
                                                             <Border.ToolTip>
                                                                 <ToolTip>
                                                                     <StackPanel>
-                                                                        <TextBlock Text="{Binding StepBadge}" FontFamily="{StaticResource DisplayFont}" FontWeight="SemiBold" FontSize="12.5" Foreground="{StaticResource TextPrimary}" Margin="0,0,0,3" />
-                                                                        <TextBlock Text="{Binding RealLifeHint}" FontSize="12" Foreground="{StaticResource TextSecondary}" TextWrapping="Wrap" LineHeight="17" />
+                                                                        <TextBlock Text="{Binding StepBadge}" Style="{StaticResource TooltipTitle}" />
+                                                                        <TextBlock Text="{Binding RealLifeHint}" Style="{StaticResource TooltipBody}" />
                                                                     </StackPanel>
                                                                 </ToolTip>
                                                             </Border.ToolTip>
