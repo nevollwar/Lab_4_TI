@@ -14,6 +14,9 @@ namespace WpEngine.Core.BooleanLogic.TruthTable;
 /// </summary>
 public sealed class TruthTableBuilder
 {
+    internal const int MinVariables = 1;
+    internal const int MaxVariables = 20;
+
     private readonly FormulaEvaluator _evaluator = new();
 
     // ── По номеру функции ────────────────────────────────────────────────────
@@ -34,7 +37,7 @@ public sealed class TruthTableBuilder
         for (int k = 0; k < rowCount; k++)
         {
             bool[] vals   = RowValues(k, variableCount);
-            bool   result = ((functionNumber >> k) & 1L) == 1L;
+            bool   result = k < 63 && ((functionNumber >> k) & 1L) == 1L;
             rows.Add(new TruthTableRow(k, variables, vals, result));
         }
 
@@ -47,7 +50,7 @@ public sealed class TruthTableBuilder
     /// Строит таблицу истинности по RPN-токенам формулы.
     /// Переменные сортируются лексикографически.
     /// </summary>
-    public TruthTableResult BuildFromFormula(List<BoolToken> rpnTokens)
+    public TruthTableResult BuildFromFormula(List<BoolToken> rpnTokens, int maxVariables = MaxVariables)
     {
         ArgumentNullException.ThrowIfNull(rpnTokens);
 
@@ -60,6 +63,10 @@ public sealed class TruthTableBuilder
 
         int n        = variables.Count;
         ValidateVariableCount(n);
+        if (n > maxVariables)
+            throw new ArgumentOutOfRangeException(nameof(rpnTokens),
+                $"В формуле {n} переменных. Для этого расчёта допустимо не более {maxVariables}.");
+
         int rowCount = 1 << n;
 
         var rows = new List<TruthTableRow>(rowCount);
@@ -100,14 +107,23 @@ public sealed class TruthTableBuilder
 
     private static void ValidateVariableCount(int n)
     {
-        if (n < 1 || n > 20)
+        if (n is < MinVariables or > MaxVariables)
             throw new ArgumentOutOfRangeException(nameof(n),
-                $"Число переменных должно быть от 1 до 20, получено {n}.");
+                $"Число переменных должно быть от {MinVariables} до {MaxVariables}, получено {n}.");
     }
+
+    internal static long GetMaxFunctionNumber(int variableCount)
+    {
+        ValidateVariableCount(variableCount);
+        return MaxNumberForRows(1 << variableCount);
+    }
+
+    private static long MaxNumberForRows(int rowCount) =>
+        rowCount >= 64 ? long.MaxValue : (1L << rowCount) - 1;
 
     private static void ValidateFunctionNumber(long num, int rowCount)
     {
-        long maxNum = rowCount >= 64 ? long.MaxValue : (1L << rowCount) - 1;
+        long maxNum = MaxNumberForRows(rowCount);
         if (num < 0 || num > maxNum)
             throw new ArgumentOutOfRangeException(nameof(num),
                 $"Номер функции {num} выходит за диапазон [0, {maxNum}] для {rowCount} строк.");

@@ -14,6 +14,12 @@ namespace WpEngine.Core.BooleanLogic;
 /// </summary>
 public sealed class BooleanFunctionService
 {
+    public const int MinVariables = TruthTableBuilder.MinVariables;
+    public const int MaxVariables = TruthTableBuilder.MaxVariables;
+
+    public static long GetMaxFunctionNumber(int variableCount) =>
+        TruthTableBuilder.GetMaxFunctionNumber(variableCount);
+
     private readonly BooleanLexer       _lexer   = new();
     private readonly RpnParser          _parser  = new();
     private readonly TruthTableBuilder  _builder = new();
@@ -39,11 +45,11 @@ public sealed class BooleanFunctionService
     /// Лексирует, парсит и вычисляет таблицу истинности по текстовой формуле.
     /// </summary>
     /// <exception cref="FormatException">При синтаксической ошибке.</exception>
-    public FormulaComputeResult ComputeFromFormula(string formula)
+    public FormulaComputeResult ComputeFromFormula(string formula, int maxVariables = MaxVariables)
     {
         List<BoolToken> tokens = _lexer.Tokenize(formula);
         List<BoolToken> rpn    = _parser.ToRpn(tokens);
-        TruthTableResult table  = _builder.BuildFromFormula(rpn);
+        TruthTableResult table  = _builder.BuildFromFormula(rpn, maxVariables);
         DnfKnfResult     dnfKnf = _dnfKnf.Build(table);
 
         return new FormulaComputeResult(tokens, rpn, table, dnfKnf);
