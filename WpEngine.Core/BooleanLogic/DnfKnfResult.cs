@@ -1,7 +1,7 @@
 namespace WpEngine.Core.BooleanLogic.DnfKnf;
 
 /// <summary>
-/// Результат построения ДНФ и КНФ по таблице истинности (ЛР-4).
+/// Результат построения ДНФ и КНФ по таблице истинности.
 /// </summary>
 /// <param name="Dnf">Совершенная ДНФ в базисе {!, &amp;, |}.</param>
 /// <param name="Knf">Совершенная КНФ в базисе {!, &amp;, |}.</param>

@@ -1,7 +1,7 @@
 namespace WpEngine.Core.BooleanLogic.TruthTable;
 
 /// <summary>
-/// Полная таблица истинности булевой функции (ЛР-4).
+/// Полная таблица истинности булевой функции.
 /// </summary>
 /// <param name="Variables">Упорядоченный список имён переменных.</param>
 /// <param name="Rows">Строки таблицы (всего 2^N строк).</param>

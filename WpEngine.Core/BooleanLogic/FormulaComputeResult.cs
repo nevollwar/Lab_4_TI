@@ -5,7 +5,7 @@ using WpEngine.Core.BooleanLogic.TruthTable;
 namespace WpEngine.Core.BooleanLogic;
 
 /// <summary>
-/// Агрегированный результат разбора и вычисления формулы (ЛР-4).
+/// Агрегированный результат разбора и вычисления формулы.
 /// </summary>
 /// <param name="Tokens">Поток лексем после лексического анализа.</param>
 /// <param name="RpnTokens">Токены в обратной польской записи.</param>

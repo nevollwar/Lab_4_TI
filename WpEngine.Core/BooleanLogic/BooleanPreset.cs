@@ -5,7 +5,7 @@ using WpEngine.Core.BooleanLogic.TruthTable;
 namespace WpEngine.Core.BooleanLogic.Presets;
 
 /// <summary>
-/// Агрегированный вывод одного пресета ЛР-4.
+/// Агрегированный вывод одного пресета.
 /// </summary>
 /// <param name="Title">Заголовок пресета для UI.</param>
 /// <param name="Description">Пояснение пресета на русском языке.</param>

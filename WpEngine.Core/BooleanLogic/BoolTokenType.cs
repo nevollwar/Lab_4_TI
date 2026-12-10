@@ -1,7 +1,7 @@
 namespace WpEngine.Core.BooleanLogic.Lexer;
 
 /// <summary>
-/// Типы лексем булевой формулы (ЛР-4).
+/// Типы лексем булевой формулы.
 /// Префикс Bool отличает от WpEngine.Core.Parsing.TokenType арифметического лексера.
 /// </summary>
 public enum BoolTokenType

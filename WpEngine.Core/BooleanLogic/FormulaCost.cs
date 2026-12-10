@@ -1,7 +1,7 @@
 namespace WpEngine.Core.BooleanLogic.DnfKnf;
 
 /// <summary>
-/// Метрики «стоимости» ДНФ или КНФ формулы (ЛР-4).
+/// Метрики «стоимости» ДНФ или КНФ формулы.
 /// </summary>
 /// <param name="Literals">Суммарное число литералов.</param>
 /// <param name="Clauses">Число конъюнктов (ДНФ) или дизъюнктов (КНФ).</param>

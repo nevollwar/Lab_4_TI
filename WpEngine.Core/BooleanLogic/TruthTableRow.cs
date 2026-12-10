@@ -1,7 +1,7 @@
 namespace WpEngine.Core.BooleanLogic.TruthTable;
 
 /// <summary>
-/// Одна строка таблицы истинности (ЛР-4).
+/// Одна строка таблицы истинности.
 /// </summary>
 /// <param name="RowIndex">Порядковый номер строки (0-based).</param>
 /// <param name="Variables">Упорядоченный список имён переменных.</param>

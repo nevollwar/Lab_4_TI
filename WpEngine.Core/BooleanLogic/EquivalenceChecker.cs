@@ -3,7 +3,7 @@ using WpEngine.Core.BooleanLogic.TruthTable;
 namespace WpEngine.Core.BooleanLogic.Equivalence;
 
 /// <summary>
-/// Проверяет эквивалентность двух булевых функций по таблицам истинности (ЛР-4).
+/// Проверяет эквивалентность двух булевых функций по таблицам истинности.
 /// При несовпадении возвращает первый различающий набор — контр-слово.
 /// </summary>
 public sealed class EquivalenceChecker

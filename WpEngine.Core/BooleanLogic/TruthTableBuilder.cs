@@ -4,7 +4,7 @@ using WpEngine.Core.BooleanLogic.Lexer;
 namespace WpEngine.Core.BooleanLogic.TruthTable;
 
 /// <summary>
-/// Строит таблицу истинности двумя способами (ЛР-4):
+/// Строит таблицу истинности двумя способами:
 ///   1. По номеру функции и числу переменных.
 ///   2. По RPN-представлению формулы.
 ///

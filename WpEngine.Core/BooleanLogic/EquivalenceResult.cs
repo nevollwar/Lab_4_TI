@@ -1,7 +1,7 @@
 namespace WpEngine.Core.BooleanLogic.Equivalence;
 
 /// <summary>
-/// Результат проверки эквивалентности двух булевых функций (ЛР-4).
+/// Результат проверки эквивалентности двух булевых функций.
 /// </summary>
 /// <param name="AreEquivalent">true — функции эквивалентны на всех наборах.</param>
 /// <param name="CounterwordIndex">Индекс первого различающего набора, или null.</param>

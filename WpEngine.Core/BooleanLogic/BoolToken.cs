@@ -1,7 +1,7 @@
 namespace WpEngine.Core.BooleanLogic.Lexer;
 
 /// <summary>
-/// Одна лексема булевой формулы (ЛР-4).
+/// Одна лексема булевой формулы.
 /// </summary>
 /// <param name="Type">Тип лексемы.</param>
 /// <param name="Value">Исходный текст лексемы (для переменных — имя).</param>

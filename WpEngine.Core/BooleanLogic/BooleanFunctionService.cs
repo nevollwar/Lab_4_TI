@@ -8,7 +8,7 @@ using WpEngine.Core.BooleanLogic.TruthTable;
 namespace WpEngine.Core.BooleanLogic;
 
 /// <summary>
-/// Фасад ЛР-4. Объединяет лексер, парсер, построитель таблиц,
+/// Объединяет лексер, парсер, построитель таблиц,
 /// ДНФ/КНФ и проверку эквивалентности.
 /// ViewModel обращается только к этому классу.
 /// </summary>
@@ -26,7 +26,7 @@ public sealed class BooleanFunctionService
     private readonly DnfKnfBuilder      _dnfKnf  = new();
     private readonly EquivalenceChecker _checker = new();
 
-    // ── По номеру функции ────────────────────────────────────────────────────
+    // По номеру функции 
 
     /// <summary>
     /// Строит таблицу истинности, ДНФ и КНФ для функции с заданным номером.
@@ -39,7 +39,7 @@ public sealed class BooleanFunctionService
         return (table, dnfKnf);
     }
 
-    // ── По формуле ───────────────────────────────────────────────────────────
+    // По формуле 
 
     /// <summary>
     /// Лексирует, парсит и вычисляет таблицу истинности по текстовой формуле.
@@ -55,7 +55,7 @@ public sealed class BooleanFunctionService
         return new FormulaComputeResult(tokens, rpn, table, dnfKnf);
     }
 
-    // ── Эквивалентность ──────────────────────────────────────────────────────
+    // Эквивалентность
 
     /// <summary>
     /// Проверяет эквивалентность двух формул.
@@ -105,7 +105,7 @@ public sealed class BooleanFunctionService
         return _checker.Check(t1, t2);
     }
 
-    // ── Вспомогательное ─────────────────────────────────────────────────────
+    // Вспомогательное 
 
     private TruthTableResult BuildWithVariables(List<BoolToken> rpn, List<string> variables)
     {
