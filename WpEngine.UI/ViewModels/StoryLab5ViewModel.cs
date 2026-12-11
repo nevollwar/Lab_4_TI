@@ -1020,6 +1020,13 @@ public sealed class StoryLab5ViewModel : ViewModelBase
         sb.AppendLine("## Глава 3 · верификация цикла (ЛР-3)");
         sb.AppendLine($"- {Ch3ResultSummary}");
         sb.AppendLine($"- Сохранение: `{Ch3PreservationFormula}`");
+        sb.AppendLine("## Этап 4 · проверка правил операций (ЛР-4)");
+        sb.AppendLine($"- Правило из журнала: {Ch4RuleResultText}");
+        sb.AppendLine($"- Антифрод: {Ch4AntifraudResultText}");
+        sb.AppendLine($"- Сверка правил: {Ch4ComparisonResultText}");
+        if (!string.IsNullOrWhiteSpace(Ch4ComparisonCounterwordText))
+            sb.AppendLine($"- Контр-слово: {Ch4ComparisonCounterwordText}");
+        sb.AppendLine();
 
         try
         {

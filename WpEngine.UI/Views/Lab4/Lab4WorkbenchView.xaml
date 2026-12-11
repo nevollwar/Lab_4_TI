@@ -340,7 +340,11 @@
                                         Command="{Binding ComparisonPresetCommand}" CommandParameter="counterexample" />
                             </WrapPanel>
                             <Border Background="{StaticResource BgTonal}" Padding="12,8" CornerRadius="8">
-                                <TextBlock Text="{Binding ComparisonContext}" Style="{StaticResource Lab4Description}" />
+                                <StackPanel>
+                                    <TextBlock Text="{Binding ComparisonContext}" Style="{StaticResource Lab4Description}" />
+                                    <TextBlock Text="И (&amp;), ИЛИ (|), НЕ (!), импликация (-&gt;), эквивалентность (=), исключающее ИЛИ (^)."
+                                               Style="{StaticResource Lab4Description}" Margin="0,4,0,0" />
+                                </StackPanel>
                             </Border>
                             <Label Content="Действующее правило" Target="{Binding ElementName=CurrentRuleBox}" Margin="0,10,0,0" />
                             <TextBox x:Name="CurrentRuleBox" Text="{Binding CurrentRule, UpdateSourceTrigger=PropertyChanged}"
